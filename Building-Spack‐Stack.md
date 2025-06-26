@@ -1,4 +1,4 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/7b6ff6e5-bc8d-4b97-a49e-46d5472456bd">
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/d15ec2a4-70e3-410f-a2ae-d09682a9f0f2">
 
 Installing the **Spack-Stack** libraries on computers with different operating systems is not trivial and requires expertise and system privileges. You can find much information online, which is more verbose than the simple guidelines below. Please check the following **Spack-Stack** tutorial:
 
@@ -241,7 +241,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
         - intel/2025.0
   ```
 
-- Tell **Spack** to use **`Open MPI 4.1.x`** so we can debug with **TotalView** (This we might remove and have users build with the latest Open MPI).
+- Tell **Spack** to use **`Open MPI 4.1.x`** so we can debug with **TotalView** (We might remove and have users build with the latest Open MPI).
 
 - Edit **`packages.yaml`** adding **ncview** and **openmpi**:
   ``` d
