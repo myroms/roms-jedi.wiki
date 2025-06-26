@@ -10,7 +10,7 @@ The **ROMS-JEDI** interface Unit Tests are based on the regional, coarse U.S. We
 
 The strategy in **ROMS-JEDI** is to configure and evaluate mainly all the data assimilation algorithms available in **OOPS**, including **Regular 3D-Var**, **3D-FGAT**, **4D-FGAT**, **3D-EnVar**, **3D-EnVar/4D-FGAT**, **Hybrid 3D-EnVar**, **Hybrid 3D-EnVar/4D-FGAT**, **LETKF**, **LETKF/Hybrid 3D-EnVar/4D-FGAT**, and **4D-VAR** family of algorithms that require the Tangent Linear Model (**TLM**) and Adjoint Model (**ADM**) time stepping kernels. In the Hybrid algorithms, the background error covariance $\boldsymbol{\rm{B}}$ is a linear combination of the climatological static $\boldsymbol{\rm{B}_s}$ and flow-dependent ensemble $\boldsymbol{\rm{B}_e}$ covariances. Here, ten ensemble members are used to evaluate $\boldsymbol{\rm{B}_e}$ with a 60 percent weight, $\boldsymbol{\rm{B} = 0.4\space\rm{B}_s + 0.6\space\rm{B}_e}$.
 
-- In Regular **3D-Var**, primal, and dual formulations, all observations are assumed to be measured at the **middle** of the data assimilation cycle, **2004-01-05**, while still preserving their spatial locations. The **analysis** is in the **middle** of the time window.
+- In Regular **3D-Var**, primal, and dual formulations, all observations are assumed to be measured at the **middle** of the data assimilation cycle, **2004-01-05**, while still preserving their spatial locations. The **analysis** is located in the **middle** of the time window.
 
 <img width="895" alt="image" src="https://github.com/user-attachments/assets/aabf141f-306a-42fa-bacb-56ada7b4403c">
 
@@ -36,13 +36,13 @@ The strategy in **ROMS-JEDI** is to configure and evaluate mainly all the data a
 The plots below show the **4D-Var** data increments for SSH, temperature, and salinity for a four-day data assimilation cycle from January 3 to 7, 2004. It uses the dual formulation **RPCG** minimizer for a single outer loop and 26 inner loops. It compares **ROMS** Native **RBL4D-Var** with **ROMS-JEDI** solutions using **SABER** **BUMP/NICAS** and **Diffusion** operators for background error covariance modeling.
 
 - **SSH Increments (m)**:
-<img width="924" alt="image" src="https://github.com/user-attachments/assets/f491b66c-3f7b-45ac-bf24-45fa7c34347d">
+<img width="924" alt="image" src="https://github.com/user-attachments/assets/ea2df8ec-1705-440e-a33e-87385b61be11">
 
 - **Surface Potential Temperature Increments (Celsius)**:
 <img width="918" alt="image" src="https://github.com/user-attachments/assets/2b703185-512b-404e-b2aa-15e6261ac8f7">
 
 - **Surface Salinity Increments**:
-<img width="918" alt="image" src="https://github.com/user-attachments/assets/ae5d72a5-6fcc-4785-a74e-62192710374f">
+<img width="918" alt="image" src="https://github.com/user-attachments/assets/860eeb5e-1c0f-4f1b-acb8-445ae135272c">
 
 - **Potential Temperature Increments (Celsius) along 36.3N**:
 <img width="930" alt="image" src="https://github.com/user-attachments/assets/36e6ca66-76e4-4682-9a7d-e4e7623ca145">
