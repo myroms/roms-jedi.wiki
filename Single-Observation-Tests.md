@@ -1,4 +1,4 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/df57238b-227e-4dd0-938d-31c1042095a0" />
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/7b6ff6e5-bc8d-4b97-a49e-46d5472456bd">
 
 ## Description
 
@@ -8,7 +8,7 @@ A single-observation data assimilation test case helps assess tunable parameters
 
 |   C-grid (i,j,k)          |    A-grid (i,j,k)        |
 :--------------------------:|:-------------------------:
-|<img width="400" alt="image" src="https://github.com/user-attachments/assets/c84e34a1-1595-400c-9a22-cdde4e06e889"> | <img width="400" alt="image" src="https://github.com/user-attachments/assets/4ec61b83-0b61-4cd9-8448-09173f719c63"> |
+|<img width="400" alt="image" src="https://github.com/user-attachments/assets/5c2c4c69-fa10-485b-8bd3-fa210bc39118"> | <img width="400" alt="image" src="https://github.com/user-attachments/assets/334d1b16-d756-4c90-9221-330adff4ba52"> |
 
 The **OOPS** generic building blocks are based on **ATLAS `FunctionSpace objects`**, which are defined in the **A**-grid. These objects evaluate all variables at the **center** of the grid cell. Therefore, there is a need to perform variable changes in the data assimilation control vector. In **ROMS-JEDI**, the ocean velocities are de-staggered from the **C**-grid to the **A**-grid and then converted back from the **A**-grid to the **C**-grid when computing the analysis state vector. This conversion required extensive testing because it involved the tangent linear and adjoint kernel transformations. Thus, a single observation **4D-Var** test with the default **WC13** application is convenient for evaluating such variable changes. Please refer to the following documentation for technical details: [https://github.com/JCSDA-internal/roms-jedi/wiki/Ocean-Currents-Variable-Changes](https://github.com/JCSDA-internal/roms-jedi/wiki/Ocean-Currents-Variable-Changes).
 
@@ -16,7 +16,7 @@ The figures below display the **WC13** bathymetry, indicating the locations of s
 
 |   WC13 Bathymetry         |   WC13 Curvilinear angle |
 :--------------------------:|:-------------------------:
-|<img width="440" alt="image" src="https://github.com/user-attachments/assets/1fd1ca7b-df71-48c5-a1c0-1fec1b598c71"> | <img width="400" alt="image" src="https://github.com/user-attachments/assets/49804c68-79f7-4ec6-940a-bb28fb2f6f48"> |
+|<img width="440" alt="image" src="https://github.com/user-attachments/assets/9409bb3a-4457-4333-8dd4-4adfbcf858a2"> | <img width="400" alt="image" src="https://github.com/user-attachments/assets/01664346-b2fd-4c9a-815d-a75e93f28752"> |
 
 The **observation parameters** are as follows:
 
@@ -50,52 +50,54 @@ The figures below illustrate the effects of linear variable changes on ocean hor
 ---
 First, let's consider several isotropic correlation scale values in native **ROMS `4D-Var`** for reference and comparison with **ROMS-JEDI**. It provides a measurement of the spreading influence patterns of the various scales when modeling the effect of **B**.
 
-![Slide11](https://github.com/user-attachments/assets/1df063c8-ebad-4f89-aab9-d4a45ee0f31b)
+![Slide11](https://github.com/user-attachments/assets/ab74f5a0-649e-4a39-b021-d967d677df9f)
 ---
-![Slide12](https://github.com/user-attachments/assets/558dfdc7-fdef-49b5-8d52-d9398de24e91)
+![Slide12](https://github.com/user-attachments/assets/d8547b4e-aa04-4c38-b9b4-659fb5308eb0)
 ---
-![Slide13](https://github.com/user-attachments/assets/4a1ff6ba-a471-4ed5-b1d1-d24b3ca8f4a1)
+![Slide13](https://github.com/user-attachments/assets/cffa8588-2bb9-4448-b76d-d64b7df5d56b)
 ---
-![Slide14](https://github.com/user-attachments/assets/4b3a20b8-7192-4fb8-95a4-188301064783)
+![Slide14](https://github.com/user-attachments/assets/d852257a-ce71-4b82-9a19-6a5a79656f09)
 ---
-![Slide15](https://github.com/user-attachments/assets/498fd307-0a8b-4033-9d59-74e68fa221be)
+![Slide15](https://github.com/user-attachments/assets/1677d9fe-5654-43ec-8ea1-0344404fafa2)
 ---
-![Slide16](https://github.com/user-attachments/assets/8c4c4061-8bc5-4d82-8b28-e9b57fb4e07d)
+![Slide16](https://github.com/user-attachments/assets/4ef4dc4c-e400-4bda-a480-eff6008e3ecc)
 ---
 Now, let's consider the solutions using **ROMS-JEDI** with **diffusion** or **BUMP/NICAS** operators in **SABER**. First, we use the **feature/convolve_uv** branch, which doesn't include the linear variable changes that de-stagger the ocean horizontal velocity components. However, we force the convolution of the staggered components (**Uc**, **Vc**). As explained below, this is possible because **ROMS** has a left- or bottom-index enumeration.
 
-![Slide17](https://github.com/user-attachments/assets/70960306-8c9d-441b-8770-3c6b2f5cee39)
+![Slide17](https://github.com/user-attachments/assets/db0224ab-61b7-482e-ada6-d5d3f96a646f)
 ---
-![Slide18](https://github.com/user-attachments/assets/1aa5580d-07df-4e00-80bb-25c09d7f0cb7)
+![Slide18](https://github.com/user-attachments/assets/863a394c-fb97-41f4-9d30-321d6a658fd3)
 ---
 Here, we consider the linear variable changes in the **TLM** and **ADM** kernels in the increment state vector, specifically the **C** to **A** and **A** to **C** transformations.
 
-![Slide19](https://github.com/user-attachments/assets/f2af408a-015d-4f53-a830-0f9167ca2500)
+![Slide19](https://github.com/user-attachments/assets/1f330163-5c1e-4f48-8725-e342c214f5d1)
 ---
-![Slide20](https://github.com/user-attachments/assets/fba42b95-35be-4095-b54a-cba03e871a43)
+![Slide20](https://github.com/user-attachments/assets/ef39fd9f-d780-4390-8210-1b9fb9501c12)
 ---
-![Slide21](https://github.com/user-attachments/assets/203af906-7ffd-45fd-80c5-889f4d4f3f85)
+![Slide21](https://github.com/user-attachments/assets/f54eb104-234e-485a-843b-f7457685814c)
 ---
-![Slide22](https://github.com/user-attachments/assets/d6a76e66-6e5b-4b35-8b23-648498e56ebb)
+![Slide22](https://github.com/user-attachments/assets/6817248d-75fc-4689-aa43-310f8a3d2de1)
 ---
 Comparing the effects of rotation (**Ua**, **Va**) versus (**Uc**, **Vc**).  In native **ROMS**, the (**Uc**, **Vc**) are in the grid curvilinear coordinates. However, (**Ua**, **Va**) are located at the center of the grid cell and rotated in the geographical directions of **EAST** and **NORTH** for positive values. This is essential when assimilating ocean currents.
 
-![Slide23](https://github.com/user-attachments/assets/98201e39-1b8b-44bb-bd95-e5b3c22cb1cc)
+![Slide23](https://github.com/user-attachments/assets/c1bbec05-020c-4734-b87a-94f5e8618fb1)
 
 ---
  ## Deprecated Results
 
 Here are the solutions for previous versions of the **ROMS-JEDI** interface, using the **develop** branch without the linear variable change for ocean currents. That is, the control and analysis vectors include **C**-grid velocity components. Notice that the increments for the **u**- and **v**-velocities are zero since they are not part of the control vector, so they are not convolved.
 
-![Slide25](https://github.com/user-attachments/assets/37166ad9-7dc3-44ad-b26e-eecbfa92f7b8)
+![Slide25](https://github.com/user-attachments/assets/2cd576b5-dd99-4ef2-bb6b-5e5aa4f68865)
 ---
-![Slide26](https://github.com/user-attachments/assets/63671c0d-add1-4595-b120-450c27016901)
+![Slide26](https://github.com/user-attachments/assets/b5a9fb45-15ca-4e50-934a-ee9719997ff0)
 
 - Alternatively, if the **feature/convolve_uv** branch is used, it forces the **C**-grid components (**Uc**, **Vc**) to be convolved. It is possible to trick the **ATLAS `FieldSet`** object since **ROMS** has a **left/bottom** (i,j) indices enumeration. Of course, this convolution is incorrect, but it is done for didactical purposes and to evaluate the correctness of variable changes for **C**-**A** and vice versa **A**-**C**.
 
-  <img width="165" alt="image" src="https://github.com/user-attachments/assets/290e138f-d499-4212-861d-534ea14844d1" />
+  <img width="165" alt="image" src="https://github.com/user-attachments/assets/29cdfb2c-3290-4e31-a81b-fa6bfa9bea07">
 
-![Slide27](https://github.com/user-attachments/assets/3296fc64-3e90-4102-8141-78cffcaf086d)
+![Slide27](https://github.com/user-attachments/assets/4b55f0c5-c828-49f9-9907-de90e194bdc3)
 ---
-![Slide28](https://github.com/user-attachments/assets/a1b51779-1ff8-49f5-96f7-c3d16a49f4e5)
+![Slide28](https://github.com/user-attachments/assets/564bc631-fdae-4568-83b7-410ced6fc649)
+
+
 
