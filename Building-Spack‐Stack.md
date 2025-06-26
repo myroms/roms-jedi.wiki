@@ -4,7 +4,6 @@ Installing the **Spack-Stack** libraries on computers with different operating s
 
 https://spack-tutorial.readthedocs.io/en/latest/tutorial_stacks.html
 
-
 ## Instructions
 
 Here are the steps we use at Rutgers to install **Spack-Stack** on our Linux computers and clusters. We use modules to load the required libraries to compile and link **ROMS-JEDI** and **UFS** applications. We build modules for **Intel** and **Gfortran**. For example, to load the Intel module that we named **`stack-intel`**, we get:
@@ -75,7 +74,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   perl-FindBin
   perl-File-Compare
   curl-devel
-```
+  ```
 
 - Most Linux distributions also have a group of software development packages that can be installed with a single command. For Red Hat-style systems, the command below can be used, but other distributions have similar commands:
   ``` d
@@ -196,7 +195,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
         LD_LIBRARY_PATH: /opt/sw/apps/intel/oneapi/compiler/2023.0.0/linux/compiler/lib/intel64_lin
     ```
 
-- Set default compiler and **MPI** library (require line: https://github.com/spack/spack/issues/30730)
+- Set default compiler and **MPI** library (require line: https://github.com/spack/spack/issues/30730):
   ``` d
   spack config add "packages:all:providers:mpi:[openmpi@4.1.6]"
   spack config add "packages:all:compiler:[intel@2021.8.0]"
