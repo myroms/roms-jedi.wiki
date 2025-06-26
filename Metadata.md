@@ -1,4 +1,4 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/004cfe4b-103b-4269-826c-9779b3408cb0" />
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/7b6ff6e5-bc8d-4b97-a49e-46d5472456bd">
 
 ## State and Control Variables
 
