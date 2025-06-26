@@ -1,4 +1,4 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/df57238b-227e-4dd0-938d-31c1042095a0" />
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/aae41a4c-94b4-4007-bddc-06ad94d28337">
 
 There are several ways to run the **ROMS-JEDI** **`Unit Test Cases`**:
 
