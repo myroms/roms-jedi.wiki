@@ -1,8 +1,8 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/df57238b-227e-4dd0-938d-31c1042095a0" />
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/df57238b-227e-4dd0-938d-31c1042095a0">
 
 The following diagram shows the observations used to test the **ROMS-JEDI** interface with the default **WC13** application:
 
-<img width="915" alt="image" src="https://github.com/JCSDA-internal/roms-jedi/assets/23062912/162170e2-ff83-4ceb-9b97-581cd8066a57">
+<img width="915" alt="image" src="https://github.com/user-attachments/assets/762badd9-d905-4cdc-a130-2188f45cb0ba">
 
 ## IODA Observation files:
 
