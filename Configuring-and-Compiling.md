@@ -1,4 +1,4 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/004cfe4b-103b-4269-826c-9779b3408cb0" />
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/7b6ff6e5-bc8d-4b97-a49e-46d5472456bd" />
 
 ## Configuring GIT
 
@@ -23,16 +23,16 @@ Alternatively, you may execute **`git lfs pull`** at your location of this repos
 
 ## Downloading ROMS-JEDI
 
-The **ROMS-JEDI** repository is private within the Joint Center for Satellite Data Assimilation (**JCSDA**) community. Users must be partners, contributors, or members of **JCSDA** to access all **JEDI** components that are part of the abstract layer infrastructure centered around the Object-Oriented Prediction System (**OOPS**). 
+The **ROMS-JEDI** repository is now publicly available in the [ROMS GitHub Repository](https://github.com/myroms) and utilizes the Joint Effort for Data Assimilation Integration (**JEDI**) building blocks, which are part of the abstract layer infrastructure centered around the Object-Oriented Prediction System (**OOPS**). All the model-agnostic, generic components are available from the Joint Center for Satellite Data Assimilation (**JCSDA**) [public repository](https://github.com/jcsda).
 
 Use the following command to download the **ROMS-JEDI** interface:
 ``` d
-   git clone https://github.com/JCSDA-internal/roms-jedi.git
+   git clone https://github.com/myroms/roms-jedi.git
 ```
 
 ## Requirements
 
--  Make sure that you computer have installed the **`jedi-stack`** software for either **gfortran** or **ifort** containing several packages need to run the **`ROMS-JEDI`** interface. For more information, please check https://github.com/JCSDA-internal/jedi-stack.
+-  Make sure that you computer have installed the **`jedi-stack`** software for either **gfortran** or **ifort** containing several packages need to run the **`ROMS-JEDI`** interface. For more information, please check https://github.com/jcsda/jedi-stack.
 
    In our computers at Rutgers University, the **`jedi-stack`** can be loaded by executing either:
    ``` d
@@ -65,16 +65,16 @@ Use the following command to download the **ROMS-JEDI** interface:
 
 ## Compiling ROMS-JEDI Default Application WC13
 
-By default, **ROMS-JEDI** is configured with a coarse (54x53x30 grid points) US West Coast (**WC13**) application. Please check the following [WikiROMS link](https://www.myroms.org/wiki/4DVar_Tutorial_Introduction) for detailed information about the **WC13** configuration. However, any other **ROMS** application can be configured by including the directives:
+By default, **ROMS-JEDI** is configured with a coarse (54x53x30 grid points) U.S. West Coast (**WC13**) application. Please check the following [WikiROMS link](https://www.myroms.org/wiki/4DVar_Tutorial_Introduction) for detailed information about the **WC13** configuration. However, any other **ROMS** application can be configured by including the directives:
 ``` d
  -DROMS_APP="MyAppCPP" -DROMS_APP_DIR="MyAppDirPath"
 ```
 in the **ecbuild** command.
 
-The strategy is to create a **Bundle** and **build** subdirectory for each **ROMS-JEDI** application. For **WC13** (default), we create **Bundle_wc13** and **build_wc13** below. Please follow the following steps to configure **`ROMS-JEDI`** on your computer:
+The strategy is to create a **Bundle** and a **build** subdirectory for each **ROMS-JEDI** application. For **WC13** (default), we create **Bundle_wc13** and **build_wc13** below. Please follow the following steps to configure **`ROMS-JEDI`** on your computer:
 
 ``` d
-   git clone https://github.com/JCSDA-internal/roms-jedi.git  !> If it's the first time on your computer
+   git clone https://github.com/myroms/roms-jedi.git          !> If it's the first time on your computer
 
    cd roms-jedi                                               !> ROMS-JEDI interface directory, <interface_dir>
    mkdir Bundle_wc13
@@ -98,14 +98,14 @@ The **ecbuild** command will clone the required **JEDI** components that are spe
 ``` d
 # Required repositories
 
- ecbuild_bundle( PROJECT roms       GIT "https://github.com/JCSDA-internal/roms_src.git"     BRANCH master  UPDATE )
- ecbuild_bundle( PROJECT oops       GIT "https://github.com/jcsda-internal/oops.git"         BRANCH develop UPDATE )
- ecbuild_bundle( PROJECT vader      GIT "https://github.com/jcsda-internal/vader.git"        BRANCH develop UPDATE )
- ecbuild_bundle( PROJECT saber      GIT "https://github.com/jcsda-internal/saber.git"        BRANCH develop UPDATE )
+ ecbuild_bundle( PROJECT roms       GIT "https://github.com/myroms/roms.git"          BRANCH develop  UPDATE )
+ ecbuild_bundle( PROJECT oops       GIT "https://github.com/jcsda/oops.git"           BRANCH develop UPDATE )
+ ecbuild_bundle( PROJECT vader      GIT "https://github.com/jcsda/vader.git"          BRANCH develop UPDATE )
+ ecbuild_bundle( PROJECT saber      GIT "https://github.com/jcsda/saber.git"          BRANCH develop UPDATE )
 
- ecbuild_bundle( PROJECT gsw        GIT "https://github.com/jcsda-internal/GSW-Fortran.git"  BRANCH develop UPDATE )
- ecbuild_bundle( PROJECT ioda       GIT "https://github.com/jcsda-internal/ioda.git"         BRANCH develop UPDATE )
- ecbuild_bundle( PROJECT ufo        GIT "https://github.com/jcsda-internal/ufo.git"          BRANCH develop UPDATE )
+ ecbuild_bundle( PROJECT gsw        GIT "https://github.com/jcsda/GSW-Fortran.git"    BRANCH develop UPDATE )
+ ecbuild_bundle( PROJECT ioda       GIT "https://github.com/jcsda/ioda.git"           BRANCH develop UPDATE )
+ ecbuild_bundle( PROJECT ufo        GIT "https://github.com/jcsda/ufo.git"            BRANCH develop UPDATE )
 
  ecbuild_bundle( PROJECT roms-jedi  SOURCE ../ )
 ```
@@ -116,7 +116,7 @@ The **ecbuild** tool builds, by default, the **RelWithDebInfo** (**-O2 -g**) opt
 
 ## Compiling other ROMS-JEDI Applications
 
-Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate CPP option and necessary input files. Only **WC13** is provided with the interface. However, we would like to facilitate running such applications. Notice that the **WC13** configuration and input files are located in **`roms-jedi/test/Applications/wc13`**. The template input YAML files are located **`roms-jedi/test/templates`**. We use a **Perl** script to create the application input YAML files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
+Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate CPP option and the necessary input files. Only **WC13** is provided with the interface. However, we would like to facilitate running other applications. Notice that the **WC13** configuration and input files are located in **`roms-jedi/test/Applications/wc13`**. The template input **YAML** files are located in **`roms-jedi/test/templates`**. We use a **Perl** script to create the application input YAML files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
 
 For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 grid points) or any other, please follow the following steps to configure **ROMS-JEDI**:
 
