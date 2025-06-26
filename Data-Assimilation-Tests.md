@@ -1,10 +1,10 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/aae41a4c-94b4-4007-bddc-06ad94d28337"/>
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/aae41a4c-94b4-4007-bddc-06ad94d28337">
 
 ## Data Assimilation Observations
 
 The **ROMS-JEDI** interface Unit Tests are based on the regional, coarse U.S. West Coast **`WC13`** application, used during the January 3 to January 7, 2004, data assimilation cycle. The observations include satellite SST, gridded satellite SSH from AVISO, and hydrographic observations of temperature and salinity from ARGO floats and CalCOFI cruises of the coast of Oregon and southern California.
 
-<img width="915" alt="image" src="https://github.com/user-attachments/assets/762badd9-d905-4cdc-a130-2188f45cb0ba"/>
+<img width="915" alt="image" src="https://github.com/user-attachments/assets/762badd9-d905-4cdc-a130-2188f45cb0ba">
 
 ## Data Assimilation Convergence (Residual and Reduction)
 
