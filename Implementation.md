@@ -1,4 +1,4 @@
-<img width="824" alt="image" src="https://github.com/user-attachments/assets/004cfe4b-103b-4269-826c-9779b3408cb0" />
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/7b6ff6e5-bc8d-4b97-a49e-46d5472456bd">
 
 Mostly any modern geophysical model can be connected to the **JEDI** framework, provided that the following predefined abstract C++/Fortran **classes** or **building blocks** are coded:
 
@@ -25,4 +25,4 @@ Mostly any modern geophysical model can be connected to the **JEDI** framework, 
 
 Below is a diagram showing the interoperability mechanism for the **`Geometry Class`** that allows **Fortran** to invoke **C++** functions and vice versa for **C++** to invoke **Fortran** procedures.
 
-<img width="863" alt="image" src="https://github.com/JCSDA-internal/roms-jedi/assets/23062912/90d9752e-2036-40b0-a78f-8602de5c01c6">
+<img width="863" alt="image" src="https://github.com/user-attachments/assets/5076ec1d-af21-4d7d-8118-0958ba6014c6">
