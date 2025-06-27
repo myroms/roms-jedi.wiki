@@ -146,7 +146,7 @@ For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 g
 ``` d
 % jedi_config.sh doppio -a DOPPIO /home/arango/ROMS/JediApps/doppio -n 16
 
-Current directory: /home/arango/ocean/repository/git/myroms-jedi
+Current directory: /home/arango/ocean/repository/git/roms-jedi
 
 Created sub-diretory: Bundle_doppio
 Created sub-diretory: build_doppio
