@@ -4,7 +4,7 @@
 
 Before downloading the **ROMS-JEDI** repository, ensure that your **`~/.gitconfig`** has the appropriate **`git-lfs`** configuration for correctly downloading the default application (U.S. West Coast, **WC13** option) input and observation NetCDF files. Otherwise, the **Unit Test Cases** requiring input NetCDF files will fail. The **Git LFS** is a command-line extension and specification for managing large files with **Git**. A sample of the configuration file looks like this:
 ``` d
-   more ~/.gitconf
+  % more ~/.gitconf
 
    [User]
         name = GivenName MiddleName FamilyName
@@ -36,8 +36,8 @@ Use the following command to download the **ROMS-JEDI** interface:
 
    In our computers at Rutgers University, the **`jedi-stack`** can be loaded by executing either:
    ``` d
-   > module purge;  module load stack-gcc;    module list                     (gfortran compiler)
-   > module purge;  module load stack-intel;  module list                     (ifort compiler)
+   % module purge;  module load stack-gcc;    module list                     (gfortran compiler)
+   % module purge;  module load stack-intel;  module list                     (ifort compiler)
    ```
 
    Installing the **`jedi-stack`** is not trivial and requires expertise in computer software.
@@ -45,22 +45,22 @@ Use the following command to download the **ROMS-JEDI** interface:
 -  We also like to define the **MPIRUN** environmental variable to specify the **MPI** executable in a particular computer (say, **srun**, **mpirun**, etc.). We need the full path for **ctest** to work. Notice that we specify this executable in the **ecbuild** command below.
    For example,
    ``` d
-   setenv MPIRUN /opt/slurm/bin/srun
+   % setenv MPIRUN /opt/slurm/bin/srun
    ```
 
 -  Several environmental variables can be activated for **verbose debugging** of the building blocks for the **`ROMS-JEDI`** interface: (use **1** or **true** to activate and **0** or **false** to deactivate)
    ``` d
-   setenv LdebugGeometry             1
-   setenv LdebugAnalyticInit         1
-   setenv LdebugField                1
-   setenv LdebugFields               1
-   setenv LdebugFieldsUtils          1
-   setenv LdebugGeometry             1
-   setenv LdebugLinearModel          1
-   setenv LdebugLinearModel2Geovals  1
-   setenv LdebugModel                1
-   setenv LdebugModel2Geovals        1
-   setenv LdebugTrajectory           1
+   % setenv LdebugGeometry             1
+   % setenv LdebugAnalyticInit         1
+   % setenv LdebugField                1
+   % setenv LdebugFields               1
+   % setenv LdebugFieldsUtils          1
+   % setenv LdebugGeometry             1
+   % setenv LdebugLinearModel          1
+   % setenv LdebugLinearModel2Geovals  1
+   % setenv LdebugModel                1
+   % setenv LdebugModel2Geovals        1
+   % setenv LdebugTrajectory           1
    ```
 
 ## Compiling ROMS-JEDI Default Application WC13
@@ -74,22 +74,22 @@ in the **ecbuild** command.
 The strategy is to create a **Bundle** and a **build** subdirectory for each **ROMS-JEDI** application. For **WC13** (default), we create **Bundle_wc13** and **build_wc13** below. Please follow the following steps to configure **`ROMS-JEDI`** on your computer:
 
 ``` d
-   git clone https://github.com/myroms/roms-jedi.git          !> If it's the first time on your computer
+  % git clone https://github.com/myroms/roms-jedi.git         !> If it's the first time on your computer
 
-   cd roms-jedi                                               !> ROMS-JEDI interface directory, <interface_dir>
-   mkdir Bundle_wc13
-   cp bundle/.gitignore bundle/CMakeLists.txt Bundle_wc13
-   mkdir build_wc13
-   cd build_wc13
+  % cd roms-jedi                                              !> ROMS-JEDI interface directory, <interface_dir>
+  % mkdir Bundle_wc13
+  % cp bundle/.gitignore bundle/CMakeLists.txt Bundle_wc13
+  % mkdir build_wc13
+  % cd build_wc13
 
-   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DCMAKE_BUILD_TYPE=Release ../Bundle_wc13
-   make -j 10
+  % ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DCMAKE_BUILD_TYPE=Release ../Bundle_wc13
+  % make -j 10
 
-   cd roms-jedi                                               !> sub-directory: <interface_dir>/build_wc13/roms-jedi
-   ctest -N                                                   !> lists all the Unit Tests available
-   ctest -E -V get_                                           !> runs all the Unit Tests
+  % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
+  % ctest -N                                                  !> lists all the Unit Tests available
+  % ctest -E -V get_                                          !> runs all the Unit Tests
 
-   cd test/Data                                               !> sub-directory: <interface_dir>/build_wc13/roms-jedi/test/Data
+  % cd test/Data                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi/test/Data
                                                               !> to check the results in various sub-directories
 ```
 
@@ -121,26 +121,59 @@ Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropria
 For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 grid points) or any other, please follow the following steps to configure **ROMS-JEDI**:
 
 ``` d
-   cd roms-jedi                                               !> ROMS-JEDI interface directory, <interface_dir>
-   mkdir Bundle_doppio
-   cp bundle/.gitignore bundle/CMakeLists.txt Bundle_doppio
-   mkdir build_doppio
-   cd build_doppio
+  % cd roms-jedi                                               !> ROMS-JEDI interface directory, <interface_dir>
+  % mkdir Bundle_doppio
+  % cp bundle/.gitignore bundle/CMakeLists.txt Bundle_doppio
+  % mkdir build_doppio
+  % cd build_doppio
 
-   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DROMS_APP="DOPPIO" -DROMS_APP_DIR="DOPPIOpath" -DCMAKE_BUILD_TYPE=Release ../Bundle_doppio
+  % ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DROMS_APP="DOPPIO" -DROMS_APP_DIR="DOPPIOpath" -DCMAKE_BUILD_TYPE=Release ../Bundle_doppio
    
-   make -j 10
+  % make -j 10
 
-   cd roms-jedi                                               !> sub-directory: <interface_dir>/build_doppio/roms-jedi
-   ctest -N                                                   !> lists all the Unit Tests available
-   ctest -E -V get_                                           !> runs all the Unit Test
+  % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_doppio/roms-jedi
+  % ctest -N                                                  !> lists all the Unit Tests available
+  % ctest -E -V get_                                          !> runs all the Unit Test
 
-   cd test/Data                                               !> sub-directory: <interface_dir>/build_doppio/roms-doppio/test/Data
+  % cd test/Data                                              !> sub-directory: <interface_dir>/build_doppio/roms-doppio/test/Data
                                                               !> to check the results in various sub-directories
    ```
 > [!TIP]
 > However, this is too much to type correctly. We recommend using the **`jedi_config.csh`**
-  or **`jedi_config.sh`** documented below.
+> or **`jedi_config.sh`**. We could do instead:
+>
+> % cd roms-jedi
+``` d
+% jedi_config.sh doppio -a DOPPIO /home/arango/ROMS/JediApps/doppio -n 16
+
+Current directory: /home/arango/ocean/repository/git/myroms-jedi
+
+Created sub-diretory: Bundle_doppio
+Created sub-diretory: build_doppio
+
+'bundle/.gitignore' -> 'Bundle_doppio/.gitignore'
+'bundle/CMakeLists.txt' -> 'Bundle_doppio/CMakeLists.txt'
+
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+To configure 'ecbuild' with 'Release' build, you need to type or copy and paste:
+
+cd build_doppio;
+ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC=16 -DPython3_EXECUTABLE="`which python3`" -DROMS_APP=DOPPIO -DROMS_APP_DIR=/home/arango/ROMS/JediApps/doppio -DCMAKE_BUILD_TYPE=Release ../Bundle_doppio
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+```
+Then, after the **ecbuild** configuration, we need to compile and link, type :
+``` d
+% make -j 10
+```
+I will take some time to compile the entire system and generate all the needed executables. To run, we may type the commands for running **ctest** as shown above, or execute another **BATCH** script:
+``` d
+% cd roms-jedi/test
+% batch_tests.sh
+```
+> [!NOTE]  
+> We could run one of the Unit Tests individually. Please check the following [table](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) to select the specific Unit Test command. For example, to run the 4D-Var test case:
+>
+> % mpirun -n 12 ../../bin/romsjedi_var.x testinput/4dvar_bump.yaml > & log & ; tail -f log
 
 ## JEDI Configuration Script: `jedi_config`
 
@@ -176,9 +209,9 @@ For example, to configure our Coupled Forecast Framework (**CFF**) configuration
 grids at 3km (**CFF-USEC3**), we get the following **ecbuild** command at the top directory
 root where **ROMS-JEDI** was installed:
 
-``` c
-> cd roms-jedi
-> jedi_config.sh usec3 -a USEC /home/arango/ROMS/JediApps/usec -n 16
+``` d
+% cd roms-jedi
+% jedi_config.sh usec3 -a USEC /home/arango/ROMS/JediApps/usec -n 16
 
 Current directory: /home/arango/ocean/repository/git/roms-jedi
 
