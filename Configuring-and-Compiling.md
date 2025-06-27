@@ -93,7 +93,7 @@ The strategy is to create a **Bundle** and a **build** subdirectory for each **R
                                                               !> to check the results in various sub-directories
 ```
 
-The **ecbuild** command will clone the required **JEDI** components that are specified in **`Bundle_wc13/CMakeList.txt`**. For example:
+The **ecbuild** command will clone the required **JEDI** components specified in **`Bundle_wc13/CMakeList.txt`**. For example:
 
 ``` d
 # Required repositories
@@ -116,7 +116,7 @@ The **ecbuild** tool builds, by default, the **RelWithDebInfo** (**-O2 -g**) opt
 
 ## Compiling other ROMS-JEDI Applications
 
-Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate CPP option and the necessary input files. Only **WC13** is provided with the interface. However, we would like to facilitate running other applications. Notice that the **WC13** configuration and input files are located in **`roms-jedi/test/Applications/wc13`**. The template input **YAML** files are located in **`roms-jedi/test/templates`**. We use a **Perl** script to create the application input YAML files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
+Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate CPP option and input files. Only **WC13** is provided with the interface. However, we would like to facilitate running other applications. Notice that the **WC13** configuration and input files are in **`roms-jedi/test/Applications/wc13`**. The template input **YAML** files are in **`roms-jedi/test/templates`**. We use a **Perl** script to create the application input YAML files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
 
 For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 grid points) or any other, please follow the following steps to configure **ROMS-JEDI**:
 
@@ -138,3 +138,112 @@ For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 g
    cd test/Data                                               !> sub-directory: <interface_dir>/build_doppio/roms-doppio/test/Data
                                                               !> to check the results in various sub-directories
    ```
+
+## JEDI Configuration Script: `jedi_config`
+
+Alternatively, the **jedi_config.csh** or **jedi_config.sh** scripts located in
+**`roms-jedi/tools/workflow`** create the application **`Bundle_suffix`**
+and **`build_suffix`** working subdirectories, where **suffix** is a user identifier for the
+application or solution. It also generates the appropriate **ecbuild** configuration command,
+defining various macros for **CMake**.
+
+``` c
+jedi_config.sh suffix [options]
+
+Options:
+
+  suffix                   Bundle and build subdirectories identifier suffix
+  
+  -a app_name app_dir      Configure a user ROMS application
+                              'app_name' is the ROMS application CPP option
+                              'app_dir'  is the application data path
+
+  -d                       Configure ecbuild with 'Debug' build type
+
+  -n NP                    Number of MPI processes, if using the -a option
+                              NP = 12 by default
+  ```
+
+The option **-a** adds the **`-DMPIEXEC_NUMPROC`=npets**, **`-DROMS_APP`=app_name**, and
+**`-DROMS_APP_DIR`=app_dir** to the **ecbuild** command, and it indicates that the
+default **`WC13`** application for the **ROMS-JEDI** interface is not configured.
+
+For example, to configure our Coupled Forecast Framework (**CFF**) configuration of the U.S. East Coast
+([**USEC**](https://github.com/myroms/roms_test/blob/main/USEC/RBL4DVAR_mixres/Readme.md))
+grids at 3km (**CFF-USEC3**), we get the following **ecbuild** command at the top directory
+root where **ROMS-JEDI** was installed:
+
+``` c
+> cd roms-jedi
+> jedi_config.sh usec3 -a USEC /home/arango/ROMS/JediApps/usec -n 16
+
+Current directory: /home/arango/ocean/repository/git/roms-jedi
+
+Created subdirectory: Bundle_usec3
+Created subdirectory: build_usec3
+
+'bundle/.gitignore' -> 'Bundle_usec3/.gitignore'
+'bundle/CMakeLists.txt' -> 'Bundle_usec3/CMakeLists.txt'
+
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+To configure 'ecbuild' with 'Release' build, you need to type:
+
+cd build_usec3;
+ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC=16 -DPython3_EXECUTABLE="`which python3`" -DROMS_APP=USEC -DROMS_APP_DIR=/home/arango/ROMS/JediApps/usec -DCMAKE_BUILD_TYPE=Release ../Bundle_usec3
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+```
+As you can see, the **ecbuild** command is too long to type or remember from memory.
+This script is valuable because we can copy and paste it to configure it.
+
+> [!NOTE]  
+> The copying and pasting of the above lines changes into the directory **build_usec3** first before executing
+> the **ecbuild** command. If the configuration is successful, type **make -j 10** to compile
+> and link all the **JEDI** building blocks. It will take around 10-15 minutes.
+
+> [!IMPORTANT]
+> The created **Bundle_usec3** directory contains the main **CMakeList.txt** and the downloaded source
+> code for all the **JEDI** building blocks that will be compiled and linked in the **build_usec3**
+> subdirectory. All the algorithms will be executed from the **build_usec3** subdirectory.
+
+The following subdirectories are associated with the **ROMS-JEDI** interface:
+
+``` d
+  roms-jedi/
+           /Bundle_usec
+           /build_usec
+                      /roms-jedi
+                                 /test
+                                      /Data
+                                           /usec
+                                                /input
+                                                /obs
+                                      /testinput
+                                      /testoutput
+                                      /testref
+```
+
+The **Data** subdirectory will contain several subdirectories for storing the results:
+
+``` d
+Data/
+     bump/
+     bump_loc/
+     difference/
+     diffusion/
+     dirac/
+     ensembles/
+     forecast/
+     hofx/
+     increment/
+     letkf/
+     makeobs/
+     roms/
+     trajectory/
+     usec -> /home/arango/ROMS/JediApps/usec/
+     3dvar/
+     3dfgat/
+     3denvar/
+     3dhyb/
+     4dfgat/
+     4dvar/
+```
