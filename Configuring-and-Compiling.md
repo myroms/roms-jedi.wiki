@@ -27,7 +27,7 @@ The **ROMS-JEDI** repository is now publicly available in the [ROMS GitHub Repos
 
 Use the following command to download the **ROMS-JEDI** interface:
 ``` d
-   git clone https://github.com/myroms/roms-jedi.git
+  % git clone https://github.com/myroms/roms-jedi.git
 ```
 
 ## Requirements
