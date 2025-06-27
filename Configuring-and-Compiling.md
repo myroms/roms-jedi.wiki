@@ -138,6 +138,9 @@ For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 g
    cd test/Data                                               !> sub-directory: <interface_dir>/build_doppio/roms-doppio/test/Data
                                                               !> to check the results in various sub-directories
    ```
+> [!TIP]
+> However, this is too much to type correctly. We recommend using the **`jedi_config.csh`**
+  or **`jedi_config.sh`** documented below.
 
 ## JEDI Configuration Script: `jedi_config`
 
