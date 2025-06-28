@@ -4,7 +4,7 @@ The following diagram shows the observations used to test the **ROMS-JEDI** inte
 
 <img width="915" alt="image" src="https://github.com/user-attachments/assets/762badd9-d905-4cdc-a130-2188f45cb0ba">
 
-## IODA Observation Files:
+## IODA Observation Files
 
 |  Observation Type   |   NetCDF-4/HDF5 File |
 |---------------------|----------------------|
@@ -20,7 +20,7 @@ The following diagram shows the observations used to test the **ROMS-JEDI** inte
 | Surface V-velocity           | wc13_vsur_20040103.nc4 |
 | Surface Currents             | wc13_uv_sur_20040103.nc4  |
 
-## Native to IODA Conversion:
+## Native to IODA Conversion
 
 The following Matlab [scripts](https://github.com/myroms/roms-jedi/tree/develop/tools/matlab)
 **`create_ioda_obs.m`** and **`roms2ioda.m`** can be used to convert **ROMS** native **4D-Var** observations
