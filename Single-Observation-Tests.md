@@ -91,7 +91,7 @@ Here are the solutions for previous versions of the **ROMS-JEDI** interface, usi
 ---
 ![Slide26](https://github.com/user-attachments/assets/b5a9fb45-15ca-4e50-934a-ee9719997ff0)
 
-- Alternatively, if the **feature/convolve_uv** branch is used, it forces the **C**-grid components (**Uc**, **Vc**) to be convolved. It is possible to trick the **ATLAS `FieldSet`** object since **ROMS** has a **left/bottom** (i,j) indices enumeration. Of course, this convolution is incorrect, but it is done for didactical purposes and to evaluate the correctness of variable changes for **C**-**A** and vice versa **A**-**C**.
+- Alternatively, if the **feature/convolve_uv** branch is used, it forces the **C**-grid components (**Uc**, **Vc**) to be convolved. Tricking the **ATLAS `FieldSet`** object is possible since **ROMS** has a **left/bottom** (i,j) indices enumeration. Of course, this convolution is incorrect, but it is done for didactical purposes and to evaluate the correctness of variable changes for **C**-**A** and vice versa **A**-**C**.
 
   <img width="165" alt="image" src="https://github.com/user-attachments/assets/29cdfb2c-3290-4e31-a81b-fa6bfa9bea07">
 
