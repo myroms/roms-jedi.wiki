@@ -120,7 +120,7 @@ The **ecbuild** tool builds, by default, the **RelWithDebInfo** (**-O2 -g**) opt
 
 ## Compiling other ROMS-JEDI Applications
 
-Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate **CPP** option and input files. Only **WC13** is provided with the interface. However, we would like to facilitate running other applications. Notice that the **WC13** configuration and input files are in **`roms-jedi/test/Applications/wc13`**. The template input **YAML** files are in **`roms-jedi/test/templates`**. We use a **Perl** script to create the application input YAML files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
+Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate **CPP** option and input files. Only **WC13** is provided with the interface. However, we would like to facilitate running other applications. Notice that the **WC13** configuration and input files are in **`roms-jedi/test/Applications/wc13`**. The template input **YAML** files are in **`roms-jedi/test/templates`**. We use a **Perl** script [template2yaml.pl](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md) to create the application input **YAML** files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
 
 For example, if running the U.S. East Coast **DOPPIO** application (**240**x**104**x**40** grid points) or any other, please follow the following steps to configure **ROMS-JEDI**:
 
