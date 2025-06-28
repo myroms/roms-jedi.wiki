@@ -62,7 +62,7 @@ git commit -am "Merging feature/name1 into feature/name2" -m "MessageURL"
 git difftool -d feature/name1 feature/name2
 git push -u origin feature/name2
 ```
-- To merge the github/CSDA-private **develop** into github/myroms/roms-jedi **develop**
+- To merge the github/JCSDA-private **develop** into github/myroms/roms-jedi **develop**
 ``` d
 git config pull.rebase true          (must be done once per local repository)
 git pull jcsda-origin develop
