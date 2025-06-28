@@ -14,6 +14,7 @@
 | **git commit -am** "<_Message_>" | Commit changes to all files |
 | **git commit -am** "<_Message_>" **-m** "<_MessageURL_>" | Commit changes to all files with two message lines |
 | **git commit --amend -m** "<_NewMessage_>" | Amend previous commit message |
+| **git config -l** | List all the variables set in the config file, along with their values |
 | **git diff** | Show all changes between HEAD and working branch |
 | **git diff** <_FileName_> | Show changes for a specific file between HEAD and working branch |
 | **git difftool -d** <_BranchName1_> <_BranchName2_> | Compare the difference between two branches with **`KDIFF3`** |
@@ -60,4 +61,11 @@ git merge --no-ff --no-commit feature/name1
 git commit -am "Merging feature/name1 into feature/name2" -m "MessageURL"
 git difftool -d feature/name1 feature/name2
 git push -u origin feature/name2
+```
+- To merge the github/CSDA-private **develop** into github/myroms/roms-jedi **develop**
+``` d
+git config pull.rebase true          (must be done once per local repository)
+git pull jcsda-origin develop
+git pull
+git push                             (Bypasses rule violations for refs/heads/develop)
 ```
