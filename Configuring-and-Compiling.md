@@ -32,15 +32,15 @@ Use the following command to download the **ROMS-JEDI** interface:
 
 ## Requirements
 
--  Make sure that you computer have installed the **`jedi-stack`** software for either **gfortran** or **ifort** containing several packages need to run the **`ROMS-JEDI`** interface. For more information, please check https://github.com/jcsda/jedi-stack.
+-  Make sure that you computer have installed the **`Spack-Stack`** libraries for either **gfortran** or **ifort** containing several packages need to compile and link the **`ROMS-JEDI`** interface. For more information, please check https://github.com/jcsda/jedi-stack.
 
-   In our computers at Rutgers University, the **`jedi-stack`** can be loaded by executing either:
+   In our computers at Rutgers University, the **`Spack-Stack`** can be loaded by executing either:
    ``` d
    % module purge;  module load stack-gcc;    module list                     (gfortran compiler)
    % module purge;  module load stack-intel;  module list                     (ifort compiler)
    ```
 
-   Installing the **`jedi-stack`** is not trivial and requires expertise in computer software.
+   Installing the **`Spack-Stack`** is not trivial and requires expertise in computer software. We [provide](https://github.com/myroms/roms-jedi/wiki/Building-Spack%E2%80%90Stack) the steps in this **wiki** of what we do at Rutgers to install **`Spack-Stack`** in our Ocean Modeling Group computers.
 
 -  We also like to define the **MPIRUN** environmental variable to specify the **MPI** executable in a particular computer (say, **srun**, **mpirun**, etc.). We need the full path for **ctest** to work. Notice that we specify this executable in the **ecbuild** command below.
    For example,
@@ -48,7 +48,7 @@ Use the following command to download the **ROMS-JEDI** interface:
    % setenv MPIRUN /opt/slurm/bin/srun
    ```
 
--  Several environmental variables can be activated for **verbose debugging** of the building blocks for the **`ROMS-JEDI`** interface: (use **1** or **true** to activate and **0** or **false** to deactivate)
+-  Several environmental variables can be activated for **verbose debugging** of the building blocks for the **`ROMS-JEDI`** interface: (use **1** or **true** to activate and **0** or **false** to deactivate). It is for developers since it produces extensive standard output.
    ``` d
    % setenv LdebugGeometry             1
    % setenv LdebugAnalyticInit         1
@@ -65,7 +65,7 @@ Use the following command to download the **ROMS-JEDI** interface:
 
 ## Compiling ROMS-JEDI Default Application WC13
 
-By default, **ROMS-JEDI** is configured with a coarse (54x53x30 grid points) U.S. West Coast (**WC13**) application. Please check the following [WikiROMS link](https://www.myroms.org/wiki/4DVar_Tutorial_Introduction) for detailed information about the **WC13** configuration. However, any other **ROMS** application can be configured by including the directives:
+By default, **ROMS-JEDI** is configured with a coarse (**54**x**53**x**30** grid points) U.S. West Coast (**WC13**) application. Please check the following [WikiROMS link](https://www.myroms.org/wiki/4DVar_Tutorial_Introduction) for detailed information about the **WC13** configuration. However, any other **ROMS** application can be configured by including the directives:
 ``` d
  -DROMS_APP="MyAppCPP" -DROMS_APP_DIR="MyAppDirPath"
 ```
@@ -92,6 +92,10 @@ The strategy is to create a **Bundle** and a **build** subdirectory for each **R
   % cd test/Data                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi/test/Data
                                                               !> to check the results in various sub-directories
 ```
+> [!TIP]
+> Please check below for how to simplify all these commands by executing the script **`jedi_config.csh`** or **`jedi_config.sh`**.
+>
+> **`% jedi_config.sh wc13`**
 
 The **ecbuild** command will clone the required **JEDI** components specified in **`Bundle_wc13/CMakeList.txt`**. For example:
 
@@ -116,9 +120,9 @@ The **ecbuild** tool builds, by default, the **RelWithDebInfo** (**-O2 -g**) opt
 
 ## Compiling other ROMS-JEDI Applications
 
-Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate CPP option and input files. Only **WC13** is provided with the interface. However, we would like to facilitate running other applications. Notice that the **WC13** configuration and input files are in **`roms-jedi/test/Applications/wc13`**. The template input **YAML** files are in **`roms-jedi/test/templates`**. We use a **Perl** script to create the application input YAML files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
+Any **ROMS** application can be run in **ROMS-JEDI** by specifying the appropriate **CPP** option and input files. Only **WC13** is provided with the interface. However, we would like to facilitate running other applications. Notice that the **WC13** configuration and input files are in **`roms-jedi/test/Applications/wc13`**. The template input **YAML** files are in **`roms-jedi/test/templates`**. We use a **Perl** script to create the application input YAML files from the templates. Please check in **`roms-jedi/test/Applications/wc13/testinput`**.
 
-For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 grid points) or any other, please follow the following steps to configure **ROMS-JEDI**:
+For example, if running the U.S. East Coast **DOPPIO** application (**240**x**104**x**40** grid points) or any other, please follow the following steps to configure **ROMS-JEDI**:
 
 ``` d
   % cd roms-jedi                                               !> ROMS-JEDI interface directory, <interface_dir>
@@ -142,7 +146,7 @@ For example, if running the U.S. East Coast **DOPPIO** application (240x104x40 g
 > However, this is too much to type correctly. We recommend using the **`jedi_config.csh`**
 > or **`jedi_config.sh`**. We could do instead:
 >
-> % cd roms-jedi
+> **`% cd <interface-dir>/roms-jedi`**
 ``` d
 % jedi_config.sh doppio -a DOPPIO /home/arango/ROMS/JediApps/doppio -n 16
 
@@ -171,9 +175,13 @@ I will take some time to compile the entire system and generate all the needed e
 % batch_tests.sh
 ```
 > [!NOTE]  
-> We could run one of the Unit Tests individually. Please check the following [table](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) to select the specific Unit Test command. For example, to run the 4D-Var test case:
+> We could run one of the Unit Tests individually. Please check the following
+> [table](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) to select the specific Unit Test command. For example,
+> to run the **4D-Var** test case from **`<interface-dir>/roms-jedi/build_doppio/roms-jedi/test`** type:
 >
-> % mpirun -n 12 ../../bin/romsjedi_var.x testinput/4dvar_bump.yaml > & log & ; tail -f log
+> **`% mpirun -n 12 ../../bin/romsjedi_var.x testinput/4dvar_bump.yaml > & log & ; tail -f log`**
+>
+> All the paths in the **ROMS-JEDI** interface are relative to **`<interface-dir>/roms-jedi`**.
 
 ## JEDI Configuration Script: `jedi_config`
 
@@ -200,8 +208,8 @@ Options:
                               NP = 12 by default
   ```
 
-The option **-a** adds the **`-DMPIEXEC_NUMPROC`=npets**, **`-DROMS_APP`=app_name**, and
-**`-DROMS_APP_DIR`=app_dir** to the **ecbuild** command, and it indicates that the
+The option **-a** adds the **`-DMPIEXEC_NUMPROC`=$(NP)**, **`-DROMS_APP`=$(app_name)**, and
+**`-DROMS_APP_DIR`=$(app_dir)** to the **ecbuild** command, and it indicates that the
 default **`WC13`** application for the **ROMS-JEDI** interface is not configured.
 
 For example, to configure our Coupled Forecast Framework (**CFF**) configuration of the U.S. East Coast
@@ -211,7 +219,7 @@ root where **ROMS-JEDI** was installed:
 
 ``` d
 % cd roms-jedi
-% jedi_config.sh usec3 -a USEC /home/arango/ROMS/JediApps/usec -n 16
+% jedi_config.sh usec3 -a USEC3 /home/arango/ROMS/JediApps/usec3 -n 16
 
 Current directory: /home/arango/ocean/repository/git/roms-jedi
 
