@@ -62,7 +62,19 @@ git commit -am "Merging feature/name1 into feature/name2" -m "MessageURL"
 git difftool -d feature/name1 feature/name2
 git push -u origin feature/name2
 ```
-- How merge the github/JCSDA-private **develop** into github/myroms/roms-jedi **develop** branches:
+- Configuring a repository with **two** origins. For example, the following steps are executed to create a public **ROMS-JEDI** from its private repository:
+``` d
+git clone https://github.com/JCSDA-internal/roms-jedi myroms-jedi
+git remote remove origin
+git remote add origin https://github.com/myroms/roms-jedi
+git config -f .lfsconfig lfs.https://github.com/myroms/roms-jedi.git/info/lfs.access=basic
+git config -l
+git remote add jcsda-origin https://github.com/JCSDA-internal/roms-jedi
+git pull origin develop
+git branch --set-upstream-to=origin/develop develop
+```
+
+- Then, when updating, use the following steps to merge the `github/JCSDA-private` **develop** into `github/myroms/roms-jedi` **develop** branch:
 ``` d
 git config pull.rebase true          (must be done once per local repository)
 git pull jcsda-origin develop
