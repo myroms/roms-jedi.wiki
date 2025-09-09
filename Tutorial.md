@@ -10,8 +10,8 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 > - Before you begin, please ensure that the **Spack-Stack** libraries for either **Intel** or **GNU** compilers are installed on your
 > computer. Installing **Spack-Stack** can be complex and requires technical expertise and administrative privileges on your system. It is
 > recommended to use a **Linux** workstation, **Linux** cluster, or High-Performance Computing (**HPC**) systems. Installing **Spack-Stack**
-> on **macOS** or Windows computers is challenging. For more information on how to build **Spack-Stack**, please visit
-> [ROMS-JEDI wiki page](https://github.com/myroms/roms-jedi/wiki/Building-Spack%E2%80%90Stack).
+> on **macOS** or Windows computers, is challenging. For more information on how to build **Spack-Stack**, please visit
+> [ROMS-JEDI Stack/Spack Wiki page](https://github.com/myroms/roms-jedi/wiki/Building-Spack%E2%80%90Stack).
 >
 > - In our computers at Rutgers University, the **Spack-Stack** can be loaded by executing either (**GNU** or **Intel** compilers):
 >
@@ -47,17 +47,17 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 1. Download the public **ROMS-JEDI** interface from its GitHub repository (https://github.com/myroms) and place it in your desired root directory, **MyRootDir**.
    ``` d
    % cd MyRootDir
-   % git clone https://github.com/myroms/roms-jedi.git               (it creates the roms-jedi subdirectory)
-   % cd roms-jedi
+   % git clone https://github.com/myroms/roms-jedi.git         !> it creates the roms-jedi subdirectory)
+   % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
    % ls
    bundle/  cmake/  CMakeLists.txt  docs/	LICENSE  src/  test/  tools/
    ```
-2. Configure the **ROMS-JEDI** default application (WC13) using the provided **`jedi_config.csh`** or **`jedi_config.sh`** scripts, which provide the appropriate **ecbuild** command to execute. Please check [jedi_config documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow) for more details. Creating symbolic links (**ln -s**) to the scripts in the subdirectory **`roms-jedi/tools/workflow`** is advisable so it can be executed from anywhere in your computer account.
+2. Configure the **ROMS-JEDI** default application (**WC13**) using the provided **`jedi_config.csh`** or **`jedi_config.sh`** scripts, which provide the appropriate **ecbuild** command to execute. Please check [jedi_config script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow) for more details. Creating symbolic links (**ln -s**) to the scripts in the subdirectory **`roms-jedi/tools/workflow`** is advisable so that it can be executed from anywhere in your computer account.
 
    ``` d
    % tools/workflow/jedi_config.sh wc13
 
-   Current directory: /home/arango/Work/roms-jedi
+   Current directory: /home/arango/ocean/repository/git/myroms-jedi
 
    Created sub-diretory: Bundle_wc13
    Created sub-diretory: build_wc13
@@ -72,7 +72,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DPython3_EXECUTABLE="`which python3`" -DCMAKE_BUILD_TYPE=Release ../. Bundle_wc13
    <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
    ```
-   As you can see, the **ecbuild** command is too long to type or remember from memory, which makes this script valuable because we can **copy** and **paste** to configure. Notice that it created the subdirectories **build_wc13** and **Bundle_wc13**. All **JEDI** repositories (software components) and **ROMS** regular code are cloned from their respective repositories (**develop** branch) and placed in the **Bundle_wc13** directory. The compilation and execution take place in the **build_wc13** directory.
+   As you can see, the **ecbuild** command is too long to type or remember from memory, which makes this script valuable because we can **copy** and **paste** to configure. Notice that it created the sub-directories **build_wc13** and **Bundle_wc13**. All **JEDI** repositories (framework components) and **ROMS** regular code are cloned from their respective repositories (**develop** branch) and placed in the **Bundle_wc13** directory. The compilation and execution take place in the **build_wc13** sub-directory.
 
 
    The **ecbuild** command will clone the required **JEDI** components specified in **`Bundle_wc13/CMakeList.txt`**. For example:
@@ -93,5 +93,180 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    ```
 
    The **ecbuild** tool builds, by default, the **RelWithDebInfo** (**-O2 -g**) option for an optimized version with debugging information of **JEDI** and **ROMS-JEDI**, resulting in slower execution. However, for faster and optimized execution, we include the directive
-**`-DCMAKE_BUILD_TYPE=Release`** to the **ecbuild** command. For debugging with TotalView, we include instead the directive
+**`-DCMAKE_BUILD_TYPE=Release`** to the **ecbuild** command. For debugging with TotalView, we include the directive instead
 **`-DCMAKE_BUILD_TYPE=Debug`**, which is much slower.
+
+3. Compile and link with **CMake**. The compilations must be done from the **`roms-jedi/build_wc13`** sub-directory. Notice that we are already at that sub-directory after the configuration step (2). Compiling and linking on ten CPUs takes around 27 minutes.
+   ``` d
+   % make -j 10
+   ```
+4. Run **ROMS-JEDI `Unit Tests`**. It can be done in two ways:
+   ``` d
+   % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
+   % ctest -N                                                  !> lists all the Unit Tests available
+   % ctest -E -V get_                                          !> runs all the Unit Test
+
+   or
+
+   % cd roms-jedi/test                                         !> sub-directory: <interface_dir>/build_wc13/roms-jedi/test
+   % batch_tests.sh                                            !> execute the batch script, which can be modified (preferable)
+   ```
+
+   Currently, there are **51 Unit Tests**. Each test can be run separately. For the appropriate command, please check the [**Unit Tests** run table](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases). The following report is sent to standard output:
+
+   ``` d
+   Test project /home/arango/ocean/repository/git/myroms-jedi/build_tutorial/roms-jedi
+         Start  1: romsjedi_coding_norms
+    1/51 Test  #1: romsjedi_coding_norms .............................   Passed    1.38 sec
+         Start  2: test_romsjedi_geometry
+    2/51 Test  #2: test_romsjedi_geometry ............................   Passed    0.99 sec
+         Start  3: test_romsjedi_geometryiterator
+    3/51 Test  #3: test_romsjedi_geometryiterator ....................   Passed    0.69 sec
+         Start  4: test_romsjedi_state
+    4/51 Test  #4: test_romsjedi_state ...............................   Passed    0.85 sec
+         Start  5: test_romsjedi_increment
+    5/51 Test  #5: test_romsjedi_increment ...........................   Passed    0.68 sec
+         Start  6: test_romsjedi_linearmodel
+    6/51 Test  #6: test_romsjedi_linearmodel .........................   Passed   18.42 sec
+         Start  7: test_romsjedi_variableChange
+    7/51 Test  #7: test_romsjedi_variableChange ......................   Passed    0.58 sec
+         Start  8: test_romsjedi_hofx_3d
+    8/51 Test  #8: test_romsjedi_hofx_3d .............................   Passed    1.04 sec
+         Start  9: test_romsjedi_hofx_4d
+    9/51 Test  #9: test_romsjedi_hofx_4d .............................   Passed   10.00 sec
+         Start 10: test_romsjedi_makeobs
+   10/51 Test #10: test_romsjedi_makeobs .............................   Passed   10.11 sec
+         Start 11: test_romsjedi_makeobs_perturbed
+   11/51 Test #11: test_romsjedi_makeobs_perturbed ...................   Passed    9.99 sec
+         Start 12: test_romsjedi_diffstates
+   12/51 Test #12: test_romsjedi_diffstates ..........................   Passed    0.65 sec
+         Start 13: test_romsjedi_forecast_roms
+   13/51 Test #13: test_romsjedi_forecast_roms .......................   Passed    4.61 sec
+         Start 14: test_romsjedi_parameters_bump_cor_nicas
+   14/51 Test #14: test_romsjedi_parameters_bump_cor_nicas ...........   Passed  209.60 sec
+         Start 15: test_romsjedi_parameters_bump_cor_nicas_max
+   15/51 Test #15: test_romsjedi_parameters_bump_cor_nicas_max .......   Passed   95.74 sec
+         Start 16: test_romsjedi_parameters_diffusion
+   16/51 Test #16: test_romsjedi_parameters_diffusion ................   Passed  176.03 sec
+         Start 17: test_romsjedi_parameters_bump_loc_cor_nicas
+   17/51 Test #17: test_romsjedi_parameters_bump_loc_cor_nicas .......   Passed   51.16 sec
+         Start 18: test_romsjedi_parameters_bump_loc_cor_nicas_max
+   18/51 Test #18: test_romsjedi_parameters_bump_loc_cor_nicas_max ...   Passed   17.08 sec
+         Start 19: test_romsjedi_dirac_cov_nicas
+   19/51 Test #19: test_romsjedi_dirac_cov_nicas .....................   Passed    1.25 sec
+         Start 20: test_romsjedi_dirac_diffusion
+   20/51 Test #20: test_romsjedi_dirac_diffusion .....................   Passed    0.92 sec
+         Start 21: test_romsjedi_ens_perturbation
+   21/51 Test #21: test_romsjedi_ens_perturbation ....................   Passed   35.66 sec
+         Start 22: test_romsjedi_ens_meanandvariance
+   22/51 Test #22: test_romsjedi_ens_meanandvariance .................   Passed    0.69 sec
+         Start 23: test_romsjedi_ens_recenter
+   23/51 Test #23: test_romsjedi_ens_recenter ........................   Passed    0.80 sec
+         Start 24: test_romsjedi_ens_hofx
+   24/51 Test #24: test_romsjedi_ens_hofx ............................   Passed   11.03 sec
+         Start 25: test_romsjedi_dirac_ens_cov_nicas
+   25/51 Test #25: test_romsjedi_dirac_ens_cov_nicas .................   Passed    1.85 sec
+         Start 26: test_romsjedi_3dvar_zeroObs
+   26/51 Test #26: test_romsjedi_3dvar_zeroObs .......................   Passed    1.38 sec
+         Start 27: test_romsjedi_3dvar_singleObs
+   27/51 Test #27: test_romsjedi_3dvar_singleObs .....................   Passed    2.09 sec
+         Start 28: test_romsjedi_3dvar_primal
+   28/51 Test #28: test_romsjedi_3dvar_primal ........................   Passed    2.57 sec
+         Start 29: test_romsjedi_3dvar_dual
+   29/51 Test #29: test_romsjedi_3dvar_dual ..........................   Passed    2.40 sec
+         Start 30: test_romsjedi_3dfgat_singleObs
+   30/51 Test #30: test_romsjedi_3dfgat_singleObs ....................   Passed   13.22 sec
+         Start 31: test_romsjedi_3dfgat_primal
+   31/51 Test #31: test_romsjedi_3dfgat_primal .......................   Passed   12.89 sec
+         Start 32: test_romsjedi_3dfgat_dual
+   32/51 Test #32: test_romsjedi_3dfgat_dual .........................   Passed   12.75 sec
+         Start 33: test_romsjedi_4dfgat_singleObs
+   33/51 Test #33: test_romsjedi_4dfgat_singleObs ....................   Passed   23.93 sec
+         Start 34: test_romsjedi_4dfgat_primal
+   34/51 Test #34: test_romsjedi_4dfgat_primal .......................   Passed   37.70 sec
+         Start 35: test_romsjedi_4dfgat_dual
+   35/51 Test #35: test_romsjedi_4dfgat_dual .........................   Passed   33.87 sec
+         Start 36: test_romsjedi_4dvar_singleObs_bump
+   36/51 Test #36: test_romsjedi_4dvar_singleObs_bump ................   Passed   47.54 sec
+         Start 37: test_romsjedi_4dvar_singleObs_diffusion
+   37/51 Test #37: test_romsjedi_4dvar_singleObs_diffusion ...........   Passed   47.41 sec
+         Start 38: test_romsjedi_4dvar_bump
+   38/51 Test #38: test_romsjedi_4dvar_bump ..........................   Passed  274.07 sec
+         Start 39: test_romsjedi_4dvar_diffusion
+   39/51 Test #39: test_romsjedi_4dvar_diffusion .....................   Passed  274.24 sec
+         Start 40: test_romsjedi_3denvar_nofgat_primal
+   40/51 Test #40: test_romsjedi_3denvar_nofgat_primal ...............   Passed    3.48 sec
+         Start 41: test_romsjedi_3denvar_nofgat_dual
+   41/51 Test #41: test_romsjedi_3denvar_nofgat_dual .................   Passed    3.59 sec
+         Start 42: test_romsjedi_3denvar_4dfgat_primal
+   42/51 Test #42: test_romsjedi_3denvar_4dfgat_primal ...............   Passed   38.80 sec
+         Start 43: test_romsjedi_3denvar_4dfgat_dual
+   43/51 Test #43: test_romsjedi_3denvar_4dfgat_dual .................   Passed   35.31 sec
+         Start 44: test_romsjedi_3dhyb_nofgat_primal
+   44/51 Test #44: test_romsjedi_3dhyb_nofgat_primal .................   Passed    4.33 sec
+         Start 45: test_romsjedi_3dhyb_nofgat_dual
+   45/51 Test #45: test_romsjedi_3dhyb_nofgat_dual ...................   Passed    4.22 sec
+         Start 46: test_romsjedi_3dhyb_4dfgat_primal
+   46/51 Test #46: test_romsjedi_3dhyb_4dfgat_primal .................   Passed   39.71 sec
+         Start 47: test_romsjedi_3dhyb_4dfgat_dual
+   47/51 Test #47: test_romsjedi_3dhyb_4dfgat_dual ...................   Passed   36.37 sec
+         Start 48: test_romsjedi_letkf_solver
+   48/51 Test #48: test_romsjedi_letkf_solver ........................   Passed    2.41 sec
+         Start 49: test_romsjedi_letkf_splitObserver
+   49/51 Test #49: test_romsjedi_letkf_splitObserver .................   Passed    1.20 sec
+         Start 50: test_romsjedi_letkf_splitSolver
+   50/51 Test #50: test_romsjedi_letkf_splitSolver ...................   Passed    1.40 sec
+         Start 51: test_romsjedi_letkf_3dhyb
+   51/51 Test #51: test_romsjedi_letkf_3dhyb .........................   Passed   36.30 sec
+
+   100% tests passed, 0 tests failed out of 51
+
+   Label Time Summary:
+   executable    =  22.21 sec*proc (6 tests)
+   mpi           = 1653.62 sec*proc (50 tests)
+   roms-jedi     = 1655.00 sec*proc (51 tests)
+   script        = 1632.79 sec*proc (45 tests)
+
+   Total Test time (real) = 1655.22 sec
+   ```
+5. Check and analyze the **Unit Tests** solutions in the **`build_wc13/roms-jedi/test/Data`** sub-directory. Your **ROMS-JEDI** application is distributed over several sub-directories. You can build many distinct **`Bundle_***`** and **`build_***`** sub-directories when testing and changing parameters:
+   ``` d
+     roms-jedi/
+              /Bundle_wc13
+              /build_wc13
+                         /roms-jedi
+                                    /test
+                                         /Data
+                                              /wc13
+                                                   /input
+                                                   /obs
+                                         /testinput
+                                         /testoutput
+                                         /testref
+   ```
+
+   The **Data** sub-directory will contain several sub-directories for storing the results. Please check the [WC13 data assimilation analysis](https://github.com/myroms/roms-jedi/wiki/Data-Assimilation-Tests) plots and diagnostics.
+
+   ``` d
+   Data/
+        bump/
+        bump_loc/
+        difference/
+        diffusion/
+        dirac/
+        ensembles/
+        forecast/
+        hofx/
+        increment/
+        letkf/
+        makeobs/
+        roms/
+        trajectory/
+        wc13 -> /home/arango/ocean/repository/git/myroms-jedi/test/Applications/wc13
+        3dvar/
+        3dfgat/
+        3denvar/
+        3dhyb/
+        4dfgat/
+        4dvar/
+   ```
