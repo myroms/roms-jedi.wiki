@@ -42,7 +42,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 
 ---
 
-## Instructions: Default Configuration
+## Instructions: Default Application
 
 1. Download the public **ROMS-JEDI** interface from its GitHub repository (https://github.com/myroms) and place it in your desired root directory, **MyRootDir**.
    ``` d
