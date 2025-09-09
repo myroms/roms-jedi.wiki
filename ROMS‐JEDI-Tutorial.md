@@ -17,6 +17,13 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 >
 >   - **`% module purge;  module load stack-gnu;    module list`**
 >   - **`% module purge;  module load stack-intel;  module list`**
+>
+> - Ensure the **MPIRUN** environmental variable is correctly set up in **Spack-Stack** to align with your computer's **MPI** Run-Time
+> Environment. This setting is necessary for configuring **ROMS-JEDI** in the main **`CMakeLists.txt`** file.
+>
+>   - **`% printenv MPIRUN`**
+>   - **`% which mpirun`**
+>
 > - Make sure your computer account is set up to handle **Git** Large File Storage (**LFS**) in your repositories. **Git** is primarily
 > optimized for text-based files and can become inefficient with larger binary files, such as **NetCDF** files. Please ensure that your
 > **~/.gitconfig** includes the appropriate **git-lfs** configuration for handling large binary files. If this configuration is missing,
@@ -111,6 +118,24 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    % cd roms-jedi/test                                         !> sub-directory: <interface_dir>/build_wc13/roms-jedi/test
    % batch_tests.sh                                            !> execute the batch script, which can be modified (preferable)
    ```
+   We recommend using execution scripts located in the **`<interface_dir>/build_wc13/roms-jedi/test`** sub-directory (**batch_tests.sh** or **slurm_tests.sh**) to gain better control over running the **Unit Tests**. 
+
+   - Please note that several environmental variables can be enabled for detailed debugging of **JEDI** building blocks or **`ROMS-JEDI`** interface **CLASS** objects. Use **1** or **true** to enable this feature and **0** or **false** to turn it off. This feature is intended for developers, as it generates a significant amount of standard output.
+
+     ``` d
+     % setenv LdebugGeometry             1
+     % setenv LdebugAnalyticInit         1
+     % setenv LdebugField                1
+     % setenv LdebugFields               1
+     % setenv LdebugFieldsUtils          1
+     % setenv LdebugGeometry             1
+     % setenv LdebugLinearModel          1
+     % setenv LdebugLinearModel2Geovals  1
+     % setenv LdebugModel                1
+     % setenv LdebugModel2Geovals        1
+     % setenv LdebugTrajectory           1
+     ```
+   - Furthermore, it provides information on executing a specific **Unit Test** using **ctest** or the complete syntax for the **mpirun** command. This information can be difficult for the user to remember and may be unfamiliar.
 
    Currently, there are **51 Unit Tests**. Each test can be run separately. For the appropriate command, please check the [**Unit Tests** run table](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases). The following report is sent to standard output:
 
