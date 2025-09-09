@@ -15,7 +15,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 >
 > - In our computers at Rutgers University, the **Spack-Stack** can be loaded by executing either (**GNU** or **Intel** compilers):
 >
->   - **`% module purge;  module load stack-gnu;    module list`**
+>   - **`% module purge;  module load stack-gcc;    module list`**
 >   - **`% module purge;  module load stack-intel;  module list`**
 >
 > - Ensure the **MPIRUN** environmental variable is correctly set up in **Spack-Stack** to align with your computer's **MPI** Run-Time
@@ -59,8 +59,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    % ls
    bundle/  cmake/  CMakeLists.txt  docs/	LICENSE  src/  test/  tools/
    ```
-2. Configure the **ROMS-JEDI** default application (**WC13**) using the provided **`jedi_config.csh`** or **`jedi_config.sh`** scripts, which provide the appropriate **ecbuild** command to execute. Please check [jedi_config script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow) for more details. Creating symbolic links (**ln -s**) to the scripts in the subdirectory **`roms-jedi/tools/workflow`** is advisable so that it can be executed from anywhere in your computer account.
-
+2. Configure the **ROMS-JEDI** default application (**WC13**) using the provided **`jedi_config.csh`** or **`jedi_config.sh`** scripts, which provide the appropriate **ecbuild** command to execute. Please check [jedi_config script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow/Readme.md#jedi-configuration-script-jedi_config) for more details. Creating symbolic links (**ln -s**) to the scripts in the subdirectory **`roms-jedi/tools/workflow`** is advisable so that they can be executed from anywhere in your computer account.
    ``` d
    % tools/workflow/jedi_config.sh wc13
 
@@ -295,3 +294,26 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
         4dfgat/
         4dvar/
    ```
+
+---
+
+## Instructions: Generic Application
+
+Any **ROMS** application can be executed in **ROMS-JEDI** by specifying the appropriate **CPP** option and **input** files. Currently, only the **WC13** default application is available in the interface, and all its input files are located in the **`<interface_dir>/test/Applications/wc13`** sub-directories:
+
+| Directory or File              | Description                 |
+|--------------------------------|-----------------------------|
+| **input/**                     | **ROMS** application input NetCDF files sub-directory |
+| **obs/**                       | **ROMS-JEDI** input observation **IODA-type** NetCDF-4 files sub-directory |
+| **testinput/**                 | **ROMS-JEDI** Unit Tests input **YAML** configuration files sub-directory|
+| **testref/**                   | **ROMS-JEDI** Unit Tests regression reference files sub-directory |
+| **rbl4dvar.in**                | **ROMS 4D-Var** standard input file for comparison purposes |
+| **roms_wc13_20040103.in**.     | **ROMS** standard input, **1x2** tile partition |
+| **roms_wc13_20040103_max.in**  | **ROMS** standard input, **3x4** tile partition for costly computations |
+| **varinfo.yaml**               | **ROMS** input I/O metadata configuration file |
+| **wc13.h**                     | **ROMS** header file, **WC13** application |
+| **wc13_yaml_parameters.dat**.  | **ROMS-JEDI** parameter data to generate YAML files from templates |
+
+We aim to create a flexible design that enables the configuration of additional **ROMS** applications by specifying their **CPP** options and input files outside of the distributed **ROMS-JEDI** framework. The application parameter data file for **ROMS-JEDI**, which generates input **YAML** files from templates, is created through a web interface, simplifying this complex process. The Perl script [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) then uses this **ASCII** parameter file to produce all the necessary **YAML** configuration files from its templates. Automatically generating these **YAML** files is crucial to maintaining their strict indentation structure and data hierarchy, preventing any issues arising from manual creation or editing.
+
+In the operational environment, it is essential to establish a clear and well-structured **workflow** that differentiates between continuous data assimilation cycles, includes standardized nomenclature, and utilizes unique filenames incorporating the date and time of the analysis. The strategy for **ROMS-JEDI** provides for using the suffix **`_YYYYMMDD_`** in relevant filenames to ensure clarity and distinction. Users and operators are encouraged to select a convenient **workflow system** that effectively automates, streamlines, and manages the sequence of **ROMS-JEDI** data assimilation cycles.
