@@ -18,6 +18,11 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 >   - **`% module purge;  module load stack-gcc;    module list`**
 >   - **`% module purge;  module load stack-intel;  module list`**
 >
+> - We strongly encourage users to familiarize themselves with **Git** for source control management. A wealth of online
+> information, resources, and instructional videos is available for beginners. We recommend checking out the following 
+> [Git Cheat Sheet](https://github.com/myroms/roms-jedi/wiki/Useful-GIT-Commands), highlighting the most important and commonly used commands
+> for managing **ROMS** software on **GitHub**.
+>
 > - Ensure the **MPIRUN** environmental variable is correctly set up in **Spack-Stack** to align with your computer's **MPI** Run-Time
 > Environment. This setting is necessary for configuring **ROMS-JEDI** in the main **`CMakeLists.txt`** file.
 >
@@ -308,21 +313,54 @@ Any **ROMS** application can be executed in **ROMS-JEDI** by specifying the appr
 | **testinput/**                 | **ROMS-JEDI** Unit Tests input **YAML** configuration files sub-directory|
 | **testref/**                   | **ROMS-JEDI** Unit Tests regression reference files sub-directory |
 | **rbl4dvar.in**                | **ROMS 4D-Var** standard input file for comparison purposes |
-| **roms_wc13_20040103.in**.     | **ROMS** standard input, **1x2** tile partition |
-| **roms_wc13_20040103_max.in**  | **ROMS** standard input, **3x4** tile partition for costly computations |
+| **roms_wc13_20040103.in**      | **ROMS** standard input for **WC13**, **1x2** tile partition |
+| **roms_wc13_20040103_max.in**  | **ROMS** standard input for **WC13**, **3x4** tile partition for costly computations |
 | **varinfo.yaml**               | **ROMS** input I/O metadata configuration file |
 | **wc13.h**                     | **ROMS** header file, **WC13** application |
-| **wc13_yaml_parameters.dat**.  | **ROMS-JEDI** parameter data to generate YAML files from templates |
+| **wc13_yaml_parameters.dat**   | **ROMS-JEDI** parameter data to generate **YAML** files from templates |
 
 We aim to create a flexible design that enables the configuration of additional **ROMS** applications by specifying their **CPP** options and input files outside of the distributed **ROMS-JEDI** framework. The application parameter data file for **ROMS-JEDI**, which generates input **YAML** files from templates, is created through a web interface, simplifying this complex process. The Perl script [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) then uses this **ASCII** parameter file to produce all the necessary **YAML** configuration files from its templates. Automatically generating these **YAML** files is crucial to maintaining their strict indentation structure and data hierarchy, preventing any issues arising from manual creation or editing.
 
 In the operational environment, it is essential to establish a clear and well-structured **workflow** that differentiates between continuous data assimilation cycles, includes standardized nomenclature, and utilizes unique filenames incorporating the date and time of the analysis. The strategy for **ROMS-JEDI** provides for using the suffix **`_YYYYMMDD_`** in relevant filenames to ensure clarity and distinction. Users and operators are encouraged to select a convenient **workflow system** that effectively automates, streamlines, and manages the sequence of **ROMS-JEDI** data assimilation cycles.
 
-Before setting up a Generic **ROMS** application, users must create **IODA-type** enhanced **NetCDF-4** observation files for any **ROMS-JEDI** data assimilation algorithms. To ensure a smooth transition to the **JEDI** framework, it is strongly recommended to begin with a **native ROMS 4D-Var** application. We highly encourage this approach to help users better understand the more abstract data assimilation objects provided in **JEDI**’s model-agnostic building blocks.
+Before setting up a Generic **ROMS** application, users must create **IODA-type** enhanced **NetCDF-4** observation files for any **ROMS-JEDI** data assimilation algorithms. To ensure a smooth transition to the **JEDI** framework, it is strongly recommended to begin with a **native ROMS 4D-Var** application. We encourage this approach to help users understand the more abstract data assimilation objects in **JEDI**'s model-agnostic building blocks.
 
 >[!TIP]
 > Please check the following [**detailed information**](https://github.com/myroms/roms-jedi/blob/develop/tools/obs/Readme.md) on
 > generating multiple **IODA-type** observation files from a single **native ROMS 4D-Var** file. It contains essential documentation
 > about **IODA-type** observation files.
 
-The instructions for configuring, compiling, and running the ROMS-JEDI framework in a Generic Application are similar to those for the Default Application. This similarity is designed to reassure users that the process is not drastically different. The only notable difference is the configuration step (**2**).
+The instructions for configuring, compiling, and running the **ROMS-JEDI** framework in a **Generic** Application are similar to those for the **Default** Application. This similarity is designed to reassure users that the process is not drastically different. The only notable difference is the configuration step (**2**).
+
+1. Clone the **ROMS-JEDI** interface from its public repository at https://github.com/myroms. Please note that only the **develop** branch is accessible. The research branches are private and in the **JCSDA** internal repositories, restricted to **JEDI** developers and partners. You only need to download **ROMS-JEDI** once per computer, but it is essential to update it frequently by using the command **`git pull`**. It is necessary because the **JEDI** abstract building blocks and model interfaces continually evolve and improve. As a result, the private and public **develop** branches are often synchronized.
+
+   ``` d
+   % cd MyRootDir
+   % git clone https://github.com/myroms/roms-jedi.git         !> it creates the roms-jedi subdirectory)
+   % cd roms-jedi                                              !> ROMS-JEDI interface root directory
+   ```
+2. To configure your **ROMS** application (say, **MYAPP**) for **JEDI**, use the **`jedi_config.csh`** or **`jedi_config.sh`** scripts. In this context, **MYAPP** is the CPP option that identifies your specific **ROMS** application. The J**EDI** configuration script also requires additional arguments for the **`ecbuild`** command in general **ROMS** applications. For more details, please refer to the [**`jedi_config`** script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow/Readme.md#jedi-configuration-script-jedi_config).
+   ``` d
+   % jedi_config.sh myapp -a MYAPP /home/arango/ROMS/JediApps/myapp -n 16
+
+   Current directory: /home/arango/ocean/repository/git/roms-jedi
+
+   Created sub-diretory: Bundle_myapp
+   Created sub-diretory: build_myapp
+
+   'bundle/.gitignore' -> 'Bundle_myapp/.gitignore'
+   'bundle/CMakeLists.txt' -> 'Bundle_myapp/CMakeLists.txt'
+
+   <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+   To configure 'ecbuild' with 'Release' build, you need to type or copy and paste:
+
+   cd build_myapp;
+   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC=16 -DPython3_EXECUTABLE="`which python3`" -DROMS_APP=MYAPP -DROMS_APP_DIR=/home/arango/ROMS/JediApps/myapp -DCMAKE_BUILD_TYPE=Release ../Bundle_myapp
+   <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+   ```
+3. To compile and link your generic **ROMS-JEDI** application, use the following **CMake** command from **`<interface_dir>/build_myapp`** sub-directory:
+
+   ``` d
+   % make -j 10
+   ```
+   Compiling/linking the entire system will take around **30 minutes**. The code is primarily written in **C++** and **Fortran 2003**.
