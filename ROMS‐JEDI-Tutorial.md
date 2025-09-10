@@ -364,3 +364,14 @@ The instructions for configuring, compiling, and running the **ROMS-JEDI** frame
    % make -j 10
    ```
    Compiling/linking the entire system will take around **30 minutes**. The code is primarily written in **C++** and **Fortran 2003**.
+
+4. Run the **ROMS-JEDI** application. Using the **batch_tests.sh** or **slurm_tests.sh** script, as designed for the **Default Application**, you can run all the unit tests available for the interface. Optionally, you may run specific data assimilation algorithms individually in an operational data assimilation environment.
+
+   ``` d
+   % cd roms-jedi/test
+   % batch_test.sh
+   ```
+
+---
+
+## Operational Applications
