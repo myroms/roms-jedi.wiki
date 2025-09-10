@@ -375,3 +375,15 @@ The instructions for configuring, compiling, and running the **ROMS-JEDI** frame
 ---
 
 ## Operational Applications
+
+Running **ROMS-JEDI** in an operational system requires special considerations:
+
+- **Unit Tests**: Running all the unit tests in **ROMS-JEDI** is unnecessary, as fine-resolution operational grids can be computationally costly.
+
+- **Data Assimilation Algorithm**: Choose the desired data assimilation algorithm and determine the modeling of the background error covariance, **B**. The options include climatological, ensemble-based, or hybrid methods.
+
+- **Training of B**: Regardless of the modeling method for **B** selected in the **SABER** block, its training must be computed first. This process can be computationally intensive. Fortunately, if the horizontal and vertical correlation scales remain unchanged, the training must be conducted less frequently. **BUMP** in **SABER** must be run with the same number of processes as the data assimilation algorithm, since the training is written in a single NetCDF file per **MPI** task. The global NetCDF file option doesn't currently work. It has parallel partition bugs.
+
+- **Minimum Set of Algorithms**: A minimum set of algorithms must be executed before running any data assimilation algorithm.
+
+- **Adjoint-Based Variational Data Assimilation**: Adjoint-based variational data assimilation is resource-intensive, requiring multiple iterations of outer and inner loops using the tangent linear (**TLM**) and adjoint (**ADM**) kernels.
