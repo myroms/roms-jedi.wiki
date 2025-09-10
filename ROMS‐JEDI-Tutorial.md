@@ -387,3 +387,27 @@ Running **ROMS-JEDI** in an operational system requires special considerations:
 - **Minimum Set of Algorithms**: A minimum set of algorithms must be executed before running any data assimilation algorithm.
 
 - **Adjoint-Based Variational Data Assimilation**: Adjoint-based variational data assimilation is resource-intensive, requiring multiple iterations of outer and inner loops using the tangent linear (**TLM**) and adjoint (**ADM**) kernels.
+
+The following shows the minimum set of algorithms that need to be executed from **`<interface_dir>/build_myapp/roms-jedi/test`** before running any of the data assimilation drivers:
+
+| Executable Command: `mpirun -n NCPUS`               | Input YAML File                |
+|-----------------------------------------------------|--------------------------------|
+| **`../../bin/romsjedi_forecast.x`**                 | _testinput/forecast_roms.yaml_ |
+|  |  |
+| **`../../bin/romsjedi_error_covariance_toolbox.x`** | _testinput/parameters_bump_cor_nicas_max.yaml_ |
+| **`../../bin/romsjedi_error_covariance_toolbox.x`** | _testinput/parameters_diffusion.yaml_ |
+| **`../../bin/romsjedi_error_covariance_toolbox.x`** | _testinput/parameters_bump_loc_cor_nicas_max.yaml_ |
+|  |  |
+| **`../../bin/romsjedi_ens_pert.x`**                 | _testinput/ens_perturbation.yaml_ |
+
+Then, to run the **ROMS-JEDI `4D-Var`** algorithm with **SABER/BUMP-NICAS** or **SABER/Diffusion** training, use:
+
+``` d
+% cd <interface_dir>/build_myapp/roms-jedi/test
+
+% mpirun -n NCPU ../../bin/romsjedi_var.x testinput/4dvar_bump.yaml
+
+or
+
+% mpirun -n NCPU ../../bin/romsjedi_var.x testinput/4dvar_diffusion.yaml
+```
