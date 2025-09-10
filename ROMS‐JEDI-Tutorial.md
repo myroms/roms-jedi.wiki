@@ -388,7 +388,7 @@ Running **ROMS-JEDI** in an operational system requires special considerations:
 
 - **Adjoint-Based Variational Data Assimilation**: Adjoint-based variational data assimilation is resource-intensive, requiring multiple iterations of outer and inner loops using the tangent linear (**TLM**) and adjoint (**ADM**) kernels.
 
-The following shows the minimum set of algorithms that need to be executed from **`<interface_dir>/build_myapp/roms-jedi/test`** before running any of the data assimilation drivers:
+The following table shows the minimum set of algorithms that need to be executed from **`<interface_dir>/build_myapp/roms-jedi/test`** before running any of the data assimilation drivers:
 
 | Executable Command: `mpirun -n NCPUS`               | Input YAML File                |
 |-----------------------------------------------------|--------------------------------|
