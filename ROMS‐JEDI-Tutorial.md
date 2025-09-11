@@ -107,7 +107,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 **`-DCMAKE_BUILD_TYPE=Release`** to the **ecbuild** command. For debugging with TotalView, we include the directive instead
 **`-DCMAKE_BUILD_TYPE=Debug`**, which is much slower.
 
-3. Compile and link with **CMake**. The compilations must be done from the **`roms-jedi/build_wc13`** sub-directory. Notice that we are already at that sub-directory after the configuration step (2). Compiling and linking on ten CPUs takes around 27 minutes.
+3. Compile and link with **CMake**. The compilations must be done from the **`roms-jedi/build_wc13`** sub-directory. Notice that we are already at that sub-directory after the configuration step (**2**). Compiling and linking on ten CPUs takes around 27-30 minutes.
    ``` d
    % make -j 10
    ```
@@ -405,9 +405,9 @@ Then, to run the **ROMS-JEDI `4D-Var`** algorithm with **SABER/BUMP-NICAS** or *
 ``` d
 % cd <interface_dir>/build_myapp/roms-jedi/test
 
-% mpirun -n NCPU ../../bin/romsjedi_var.x testinput/4dvar_bump.yaml
+% mpirun -n NCPUS ../../bin/romsjedi_var.x testinput/4dvar_bump.yaml
 
 or
 
-% mpirun -n NCPU ../../bin/romsjedi_var.x testinput/4dvar_diffusion.yaml
+% mpirun -n NCPUS ../../bin/romsjedi_var.x testinput/4dvar_diffusion.yaml
 ```
