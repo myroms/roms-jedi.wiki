@@ -58,9 +58,9 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 
 1. Download the public **ROMS-JEDI** interface from its GitHub repository (https://github.com/myroms) and place it in your desired root directory, **MyRootDir**.
    ``` d
-   % cd MyRootDir
+   % cd MyRootDir                                              !> my MyRootDir is /home/arango/ocean/repository/git
    % git clone https://github.com/myroms/roms-jedi.git         !> it creates the roms-jedi subdirectory)
-   % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
+   % cd roms-jedi                                              !> <interface_dir> sub-directory = <MyRootDir>/roms-jedi
    % ls
    bundle/  cmake/  CMakeLists.txt  docs/	LICENSE  src/  test/  tools/
    ```
@@ -68,7 +68,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    ``` d
    % tools/workflow/jedi_config.sh wc13
 
-   Current directory: /home/arango/ocean/repository/git/myroms-jedi
+   Current directory: /home/arango/ocean/repository/git/roms-jedi
 
    Created sub-diretory: Bundle_wc13
    Created sub-diretory: build_wc13
@@ -144,7 +144,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    Currently, there are **51 Unit Tests**. Each test can be run separately. For the appropriate command, please check the [**Unit Tests** run table](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases). The following report is sent to standard output:
 
    ``` d
-   Test project /home/arango/ocean/repository/git/myroms-jedi/build_tutorial/roms-jedi
+   Test project /home/arango/ocean/repository/git/roms-jedi/build_wc13/roms-jedi
          Start  1: romsjedi_coding_norms
     1/51 Test  #1: romsjedi_coding_norms .............................   Passed    1.38 sec
          Start  2: test_romsjedi_geometry
