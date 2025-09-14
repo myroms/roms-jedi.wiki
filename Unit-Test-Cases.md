@@ -75,4 +75,4 @@ Currently, the **ROMS-JEDI** has the following **Unit Test Cases**:
 | **test_romsjedi_letkf_splitSolver** | 2 | 🌎 **`../../bin/romsjedi_letkf.x`** _testinput/letkf_splitSolver.yaml_ |
 | **test_romsjedi_letkf_3dhyb** | 2 | 🌎 **`../../bin/romsjedi_var.x`** _testinput/letkf_3dhyb.yaml_ |
 
-The **Unit Tests** marked with ✅ are the minimum set of algorithms needed to execute any of the 🌎 data assimilation cases individually.
+The **Unit Tests** marked with ✅ are the minimum set of algorithms needed to execute any 🌎 data assimilation cases individually.
