@@ -112,7 +112,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    % make -j 10
    ```
 4. Execute **ROMS-JEDI `Unit Tests`**. By default, the **WC13** application is set to run on **2** MPI tasks, except for time-consuming algorithms, which utilize **12** tasks to speed up computations. This includes tests such as forecasts, ensembles, background error covariance training, and **4D-Var** algorithms. Please have a look at the following 
-[Wiki page](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) for details. There are two ways to run the **Unit Tests**:
+[ROMS-JEDI Wiki Page](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) for details. There are two ways to run the **Unit Tests**:
    ``` d
    % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
    % ctest -N                                                  !> lists all the Unit Tests available
