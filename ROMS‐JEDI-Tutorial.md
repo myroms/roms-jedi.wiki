@@ -111,7 +111,8 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    ``` d
    % make -j 10
    ```
-4. Run **ROMS-JEDI `Unit Tests`**. It can be done in two ways:
+4. Execute **ROMS-JEDI `Unit Tests`**. By default, the **WC13** application is set to run on **2** MPI tasks, except for time-consuming algorithms, which utilize **12** tasks to speed up computations. This includes tests such as forecasts, ensembles, background error covariance training, and **4D-Var** algorithms. Please have a look at the following 
+[Wiki page](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) for details. There are two ways to run the **Unit Tests**:
    ``` d
    % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
    % ctest -N                                                  !> lists all the Unit Tests available
@@ -384,7 +385,7 @@ Running **ROMS-JEDI** in an operational system requires special considerations:
 
 - **Training of B**: Regardless of the modeling method for **B** selected in the **SABER** block, its training must be computed first. This process can be computationally intensive. Fortunately, if the horizontal and vertical correlation scales remain unchanged, the training must be conducted less frequently. **BUMP** in **SABER** must be run with the same number of processes as the data assimilation algorithm, since the training is written in a single NetCDF file per **MPI** task. The global NetCDF file option doesn't currently work. It has parallel partition bugs.
 
-- **Minimum Set of Algorithms**: A minimum set of algorithms must be executed before running any data assimilation algorithm.
+- **Minimum Set of Algorithms**: Before running any data assimilation algorithm, a minimum set of algorithms must be executed.
 
 - **Adjoint-Based Variational Data Assimilation**: Adjoint-based variational data assimilation is resource-intensive, requiring multiple iterations of outer and inner loops using the tangent linear (**TLM**) and adjoint (**ADM**) kernels.
 
