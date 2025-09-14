@@ -22,5 +22,6 @@ The following diagram shows the observations used to test the **ROMS-JEDI** inte
 
 ## Native to IODA Conversion
 
-Please review the [documentation](https://github.com/myroms/roms-jedi/blob/develop/tools/obs/Readme.md) regarding the **IODA-type** enhanced **NetCDF-4** observation files
-and converting a **native ROMS** classic **NetCDF** file into multiple **IODA-type NetCDF-4** files.
+Please review the [documentation](https://github.com/myroms/roms-jedi/blob/develop/tools/obs/Readme.md)
+regarding the **IODA-type** enhanced **NetCDF-4** observation files and converting a **native ROMS**
+classic **NetCDF** file into multiple **IODA-type NetCDF-4** files.
