@@ -13,10 +13,14 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 > on **macOS** or Windows computers, is challenging. For more information on how to build **Spack-Stack**, please visit
 > [ROMS-JEDI Stack/Spack Wiki page](https://github.com/myroms/roms-jedi/wiki/Building-Spack%E2%80%90Stack).
 >
-> - In our computers at Rutgers University, the **Spack-Stack** can be loaded by executing either (**GNU** or **Intel** compilers):
+> - In our Linux computers at Rutgers University, the **Spack-Stack** can be loaded by executing either (**GNU** or **Intel** compilers):
 >
 >   - **`% module purge;  module load stack-gcc;    module list`**
 >   - **`% module purge;  module load stack-intel;  module list`**
+>
+>   In our Apple desktops, the command is:
+>
+>   - **`% module purge;  module load stack-apple-clang;  module list`**
 >
 > - We strongly encourage users to familiarize themselves with **Git** for source control management. A wealth of online
 > information, resources, and instructional videos is available for beginners. We recommend checking out the following 
@@ -65,6 +69,8 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    bundle/  cmake/  CMakeLists.txt  docs/	LICENSE  src/  test/  tools/
    ```
 2. Configure the **ROMS-JEDI** default application (**WC13**) using the provided **`jedi_config.csh`** or **`jedi_config.sh`** scripts, which provide the appropriate **ecbuild** command to execute. Please check [jedi_config script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow/Readme.md#jedi-configuration-script-jedi_config) for more details. Creating symbolic links (**ln -s**) to the scripts in the subdirectory **`roms-jedi/tools/workflow`** is advisable so that they can be executed from anywhere in your computer account.
+   > **NOTICE:**
+   > If you are compiling on one of the Mac's you will need to add **`-n 8`** to the **`jedi_config.sh`** command below to help prevent run-time errors (more on that later).
    ``` d
    % tools/workflow/jedi_config.sh wc13
 
@@ -106,13 +112,25 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    The **ecbuild** tool builds, by default, the **RelWithDebInfo** (**-O2 -g**) option for an optimized version with debugging information of **JEDI** and **ROMS-JEDI**, resulting in slower execution. However, for faster and optimized execution, we include the directive
 **`-DCMAKE_BUILD_TYPE=Release`** to the **ecbuild** command. For debugging with TotalView, we include the directive instead
 **`-DCMAKE_BUILD_TYPE=Debug`**, which is much slower.
-
+   > NOTICE
+   > If you are compiling on one of the Mac's you will need to replace 2 files and re-run **`ecbuild`** as shown below:
+   ``` d
+   cd ../Bundle_wc13
+   wget https://myroms.org/jedi/mac_corrections/ParallelFieldSetIO.cc
+   wget https://myroms.org/jedi/mac_corrections/CMakeLists.txt
+   mv -f ParallelFieldSetIO.cc oops/src/oops/util/
+   mv -f CMakeLists.txt ioda/src/engines/ioda/
+   cd ../build_wc13
+   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC=8 -DPython3_EXECUTABLE="`which python3`" -DCMAKE_BUILD_TYPE=Release ../. Bundle_wc13
+   ```
 3. Compile and link with **CMake**. The compilations must be done from the **`roms-jedi/build_wc13`** sub-directory. Notice that we are already at that sub-directory after the configuration step (**2**). Compiling and linking on ten CPUs takes around 27-30 minutes.
    ``` d
    % make -j 10
    ```
 4. Execute **ROMS-JEDI `Unit Tests`**. By default, the **WC13** application is set to run on **2** MPI tasks, except for time-consuming algorithms, which utilize **12** tasks to speed up computations. This includes tests such as forecasts, ensembles, background error covariance training, and **4D-Var** algorithms. Please have a look at the following 
 [ROMS-JEDI Wiki Page](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) for details. There are two ways to run the **Unit Tests**:
+   > **NOTICE**
+   > If you compiled on one of the Mac's using the **`-n 8`** flag during configure you will need to adjust **`NtileI`** and **`NtileJ`** in **`build_wc13/roms-jedi/test/Data/wc13/roms_wc13_20040103_max.in`** for **8** processors instead of **12**.
    ``` d
    % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
    % ctest -N                                                  !> lists all the Unit Tests available
