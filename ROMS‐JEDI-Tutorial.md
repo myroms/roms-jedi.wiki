@@ -127,6 +127,13 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    ``` d
    % make -j 10
    ```
+   > NOTICE
+   > If you are running on **`fedallah`** or **`tashtego`** it is highly recommended that you move your build directory to **`/scratch`** after **`make`** completes since there is a 60 second delay for **every file you write** if you write to your home directories. Remember to replace **`<username>`** below with your DMCS username.
+   > ```
+   > mkdir /scratch/<username>
+   > mv build_wc13 /scratch/<username>
+   > ln -s /scratch/<username>/build_wc13
+   > ```
 4. Execute **ROMS-JEDI `Unit Tests`**. By default, the **WC13** application is set to run on **2** MPI tasks, except for time-consuming algorithms, which utilize **12** tasks to speed up computations. This includes tests such as forecasts, ensembles, background error covariance training, and **4D-Var** algorithms. Please have a look at the following 
 [ROMS-JEDI Wiki Page](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) for details. There are two ways to run the **Unit Tests**:
    > **NOTICE**
