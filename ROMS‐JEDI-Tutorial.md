@@ -116,12 +116,10 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    > If you are compiling on one of the Mac's you will need to replace 2 files and re-run **`ecbuild`** as shown below:
    ``` d
    cd ../Bundle_wc13
-   wget https://myroms.org/jedi/mac_corrections/ParallelFieldSetIO.cc
-   wget https://myroms.org/jedi/mac_corrections/CMakeLists.txt
-   mv -f ParallelFieldSetIO.cc oops/src/oops/util/
-   mv -f CMakeLists.txt ioda/src/engines/ioda/
+   wget -O oops/src/oops/util/ParallelFieldSetIO.cc https://myroms.org/jedi/mac_corrections/ParallelFieldSetIO.cc
+   wget -O ioda/src/engines/ioda/CMakeLists.txt https://myroms.org/jedi/mac_corrections/CMakeLists.txt
    cd ../build_wc13
-   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC=8 -DPython3_EXECUTABLE="`which python3`" -DCMAKE_BUILD_TYPE=Release ../. Bundle_wc13
+   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC=8 -DPython3_EXECUTABLE="`which python3`" -DCMAKE_BUILD_TYPE=Release ../Bundle_wc13
    ```
 3. Compile and link with **CMake**. The compilations must be done from the **`roms-jedi/build_wc13`** sub-directory. Notice that we are already at that sub-directory after the configuration step (**2**). Compiling and linking on ten CPUs takes around 27-30 minutes.
    ``` d
