@@ -86,7 +86,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    To configure 'ecbuild' with 'Release' build, you need to type:
 
    cd build_wc13;
-   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DPython3_EXECUTABLE="`which python3`" -DCMAKE_BUILD_TYPE=Release ../. Bundle_wc13
+   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DPython3_EXECUTABLE="`which python3`" -DCMAKE_BUILD_TYPE=Release ../Bundle_wc13
    <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
    ```
    As you can see, the **ecbuild** command is too long to type or remember from memory, which makes this script valuable because we can **copy** and **paste** to configure. Notice that it created the sub-directories **build_wc13** and **Bundle_wc13**. All **JEDI** repositories (framework components) and **ROMS** regular code are cloned from their respective repositories (**develop** branch) and placed in the **Bundle_wc13** directory. The compilation and execution take place in the **build_wc13** sub-directory.
