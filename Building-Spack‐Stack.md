@@ -271,6 +271,10 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
 
   or:
 
+  spack add jedi-ufs-env%oneapi nco%oneapi
+
+  or:
+
   spack add jedi-ufs-env%gcc nco%gcc
   ```
 
