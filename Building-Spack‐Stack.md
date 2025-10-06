@@ -112,6 +112,11 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
    vim configs/sites/tier2/linux.default/modules.yaml
   ```
 
+- Edit **`spack-ext/lib/jcsda-emc/spack-stack/stack/meta_modules.py`** and change line 560 to:
+  ``` d
+                        and package_config[package_name]["version"][0] == mpi_version.split("-")[0]
+  ```
+
 - Create the environment, make a directory, and activate it:
   ``` d
   spack stack create env --compiler ${comp} --site linux.default --name ${prefx}${stamp}_${comp} --prefix /opt/spack-stack
@@ -147,7 +152,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   export SPACK_SYSTEM_CONFIG_PATH="/opt/src/spack-stack/envs/${prefx}${stamp}_${comp}/site"
   ```
 
-- Search for installed system packages and compilers. Note that **curl** is found with the first command; the **curl** find is unnecessary:
+- Search for installed system packages and compilers:
   ``` d
   spack external find --scope system --exclude cmake --exclude curl --exclude openssh --exclude openssl --exclude perl --exclude python
   spack external find --scope system MySQL
@@ -157,7 +162,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   spack external find --scope system wget
   ```
 
-- Again, this might be an unnecessary step:
+- This might be an unnecessary step:
   ``` d
   PATH=/usr/lib64/qt5/bin:${PATH} spack external find --scope system qt
   ```
@@ -183,7 +188,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   modules: [intel/2021.8.0]
   ```
 
-- In the **`intel@2021.8.0`** section change flags: **{}** and environment: **{}** to the blocks below:
+- **If you are using Intel version 2021.8.0**, in the **`intel@2021.8.0`** section change flags: **{}** and environment: **{}** to the blocks below:
   ``` d
     flags:
       cflags: -diag-disable=10441
@@ -195,9 +200,9 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
         LD_LIBRARY_PATH: /opt/sw/apps/intel/oneapi/compiler/2023.0.0/linux/compiler/lib/intel64_lin
     ```
 
-- Set default compiler and **MPI** library (require line: https://github.com/spack/spack/issues/30730):
+- Set default compiler and **MPI** library (require line: https://github.com/spack/spack/issues/30730). **Notice:** We are using Open MPI 4.1.x in order to facilitate TotalView debugging. If you are not debugging with TotalView, we suggest you specify the latest 5.0.x version supported by spack-stack (5.0.5 at time of writing):
   ``` d
-  spack config add "packages:all:providers:mpi:[openmpi@4.1.6]"
+  spack config add "packages:all:providers:mpi:[openmpi@4.1.7]"
   spack config add "packages:all:compiler:[intel@2021.8.0]"
   spack config add "packages:all:require:'%intel'"
 
@@ -215,7 +220,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
 
   or:
 
-  spack config add "packages:all:providers:mpi:[openmpi@4.1.6]"
+  spack config add "packages:all:providers:mpi:[openmpi@4.1.7]"
   spack config add "packages:all:compiler:[gcc@11.4.1]"
   spack config add "packages:all:require:'%gcc'"
   ```
@@ -241,9 +246,9 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
         - intel/2025.0
   ```
 
-- Tell **Spack** to use **`Open MPI 4.1.x`** so we can debug with **TotalView** (We might remove and have users build with the latest Open MPI).
+- 
 
-- Edit **`packages.yaml`** adding **ncview** and **openmpi**:
+- If planning to use the **TotalView** debugger, tell **Spack** to use **`Open MPI 4.1.x`**. Either way, edit **`packages.yaml`** adding **ncview** and (optionally) specifying an **openmpi** version:
   ``` d
   vim envs/${prefx}${stamp}_${comp}/site/packages.yaml
 
@@ -285,4 +290,9 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   spack stack setup-meta-modules
   ```
 
-- Edit **`/opt/spack-stack/modulefiles/Core/stack-intel/2021.8.0.lua`** to auto-load the **Stack**.
+- Edit **`/opt/spack-stack/modulefiles/Core/stack-intel/2021.8.0.lua`** to auto-load the **Stack** and **NCO**. Be sure to enter the right version string for **`stack-openmpi`**.
+  ``` d
+  load("stack-openmpi/4.1.7")
+  load("jedi-ufs-env/1.0.0")
+  load("nco/5.2.4")
+  ```
