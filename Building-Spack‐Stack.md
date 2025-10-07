@@ -85,10 +85,16 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   ``` d
   module load intel
   ```
-- Download and extract the latest spack-stack from https://github.com/JCSDA/spack-stack/releases:
+
+- Create or change to the directory where you would like to keep your **`spack-stack`** source code. The remainder of the directions assume you are using the directory `/opt/src`. If you download your source code else where, check the commands carefully to be sure you are pointing to the proper directory.
   ``` d
-  wget https://github.com/JCSDA/spack-stack/archive/refs/tags/spack-stack-1.9.1.tar.gz
-  tar zxf spack-stack-1.9.1.tar.gz
+  mkdir /opt/src
+  cd /opt/src
+  ```
+
+- Download the latest **`spack-stack`**:
+  ``` d
+  git clone --recursive -b 'spack-stack-1.9.1' https://github.com/JCSDA/spack-stack
   cd spack-stack
   ```
 
@@ -117,7 +123,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
                         and package_config[package_name]["version"][0] == mpi_version.split("-")[0]
   ```
 
-- Create the environment, make a directory, and activate it:
+- Create the environment, make **`spack-stack`** install directory, and activate it. Note that it is not recommended to have your source code and install directory be the same. If something does not work correctly you want to be able to remove your install directory (`/opt/spack-stack`) and environment directory (`/opt/src/spack-stack/envs/tags1.9.1_intel`) in order to start over fresh.
   ``` d
   spack stack create env --compiler ${comp} --site linux.default --name ${prefx}${stamp}_${comp} --prefix /opt/spack-stack
   
@@ -146,7 +152,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
             NF_CONFIG: '{prefix}/bin/nf-config'
   ```
 
-- Tell **Spack** which environment to set up:
+- Tell **Spack** which environment to set up. If you did not use `/opt/src` to store your source code, be sure to modify the path accordingly:
   ``` d
   unset SPACK_DISABLE_LOCAL_CONFIG
   export SPACK_SYSTEM_CONFIG_PATH="/opt/src/spack-stack/envs/${prefx}${stamp}_${comp}/site"
