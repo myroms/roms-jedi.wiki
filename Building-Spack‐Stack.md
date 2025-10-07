@@ -107,7 +107,7 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   export SPACK_DISABLE_LOCAL_CONFIG=true
 
   source setup.sh
-  export prefx='tag'
+  export prefx='tags'
   export stamp='1.9.1'
   export comp='intel'
   export SPACK_DISABLE_LOCAL_CONFIG=true
