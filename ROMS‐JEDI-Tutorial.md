@@ -341,7 +341,7 @@ Any **ROMS** application can be executed in **ROMS-JEDI** by specifying the appr
 | **roms_wc13_20040103_max.in**  | **ROMS** standard input for **WC13**, **3x4** tile partition for costly computations |
 | **varinfo.yaml**               | **ROMS** input I/O metadata configuration file |
 | **wc13.h**                     | **ROMS** header file, **WC13** application |
-| **wc13_yaml_parameters.dat**   | **ROMS-JEDI** parameter data to generate **YAML** files from templates |
+| **wc13_yaml_parameters.dat**   | **ROMS-JEDI** ASCII parameter data to generate **YAML** files from templates |
 
 We aim to create a flexible design that enables the configuration of additional **ROMS** applications by specifying their **CPP** options and input files outside of the distributed **ROMS-JEDI** framework. The application parameter data file for **ROMS-JEDI**, which generates input **YAML** files from templates, is created through a web interface, simplifying this complex process. The Perl script [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) then uses this **ASCII** parameter file to produce all the necessary **YAML** configuration files from its templates. Automatically generating these **YAML** files is crucial to maintaining their strict indentation structure and data hierarchy, preventing any issues arising from manual creation or editing.
 
@@ -354,6 +354,74 @@ Before setting up a Generic **ROMS** application, users must create **IODA-type*
 > generating multiple **IODA-type** observation files from a single **native ROMS 4D-Var** file. It contains essential documentation
 > about **IODA-type** observation files.
 
+### Homework
+
+To set up a generic **ROMS** application with the **ROMS-JEDI** interface, we will first configure **WC13** as a generic model. We should expect results identical to those in the default case mentioned earlier. This exercise shows the steps needed to run your desired ROMS application successfully.
+
+1. Create a generic application root directory. We recommend that you stay independent of the **ROOT** directory location of the cloned source code for the **ROMS-JEDI** interface.
+
+   ``` d
+   % mkdir /home/arango/ROMS/JediApps/my_wc13
+   ```
+2. Configure the input data by setting up subdirectories and configuration files. Please note that the **rsync** command below excludes the **`input`** and **`obs`** subdirectories because we will link them separately (using **`ln -s`**). This approach prevents the unnecessary writing of large files. The **rsync** command will create the **`testinput`** and **`testref`** subdirectories; however, the **`testinput`** directory will be intentionally left empty!
+
+   ``` d
+   % cd /home/arango/ROMS/JediApps/my_wc13
+   % rsync -avp --exclude={'input','obs','testinput/*'} /home/arango/ocean/repository/git/roms-jedi/test/Applications/wc13/ .
+   % ln -s /home/arango/ocean/repository/git/roms-jedi/test/Applications/wc13/input
+   % ln -s /home/arango/ocean/repository/git/roms-jedi/test/Applications/wc13/obs
+   ```
+   Here, we use the configuration files, **`<interface_dir>/test/Applications/wc13`**, for the default **WC13** application distributed in **ROMS-JEDI**.
+
+3. Generate input **YAML** files from templates using the [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) **Perl** script. They are written in the **`testinput`** subrirectory.
+
+   ``` d
+   % ln -s /home/arango/ocean/repository/git/roms-jedi/tools/workflow/template2yaml.pl /home/arango/bin
+   % rehash
+   % template2yaml.pl wc13_yaml_parameters.dat /home/arango/ocean/repository/git/roms-jedi
+   ```
+   Notice that I am linking the [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) **Perl** script to my **/home/arango/bin**, so I can execute it from everywhere.
+
+4. Configure generic **ROMS-JEDI** application similarly to **Default Application** step **2** using **`jedi_config.sh`**. The configuration needs to be done from the **`<interface_dir>`**.
+
+   ``` d
+   % cd /home/arango/ocean/repository/git/roms-jedi
+   % tools/workflow/jedi_config.sh my_wc13 -a WC13 /home/arango/ROMS/JediApps/my_wc13 -n 12 -n_min 2
+
+   Current directory: /home/arango/ocean/repository/git/roms-jedi
+
+   Created sub-diretory: Bundle_my_wc13
+   Created sub-diretory: build_my_wc13
+
+   'bundle/.gitignore' -> 'Bundle_my_wc13/.gitignore'
+   'bundle/CMakeLists.txt' -> 'Bundle_my_wc13/CMakeLists.txt'
+
+   <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+   To configure 'ecbuild' with 'Release' build, you need to type:
+
+   cd build_my_wc13;
+   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC_MIN=2 -DMPIEXEC_NUMPROC=12 -DPython3_EXECUTABLE="`which python3`" -DROMS_APP=WC13 -DROMS_APP_DIR=/home/arango/ROMS/JediApps/my_wc13 -DCMAKE_BUILD_TYPE=Release ../Bundle_my_wc13
+   <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+   ```
+   Then, configure by copying and pasting the above commands:
+   ``` d
+   cd build_my_wc13;
+   ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC_MIN=2 -DMPIEXEC_NUMPROC=12 -DPython3_EXECUTABLE="`which python3`" -DROMS_APP=WC13 -DROMS_APP_DIR=/home/arango/ROMS/JediApps/my_wc13 -DCMAKE_BUILD_TYPE=Release ../Bundle_my_wc13
+    ```
+    After 20-30 minutes, compile and link:
+    ``` d
+    % make -j 10
+    ```
+
+5. Run the **ROMS-JEDI** interface **Unit Tests** for **WC13** as a generic application.
+
+   ``` d
+   % cd roms-jedi/test
+   % batch_test.sh
+   ```
+
+### Summary: Generic Applications
+
 The instructions for configuring, compiling, and running the **ROMS-JEDI** framework in a **Generic** Application are similar to those for the **Default** Application. This similarity is designed to reassure users that the process is not drastically different. The only notable difference is the configuration step (**2**).
 
 1. Clone the **ROMS-JEDI** interface from its public repository at https://github.com/myroms. Please note that only the **develop** branch is accessible. The research branches are private and in the **JCSDA** internal repositories, restricted to **JEDI** developers and partners. You only need to download **ROMS-JEDI** once per computer, but it is essential to update it frequently by using the command **`git pull`**. It is necessary because the **JEDI** abstract building blocks and model interfaces continually evolve and improve. As a result, the private and public **develop** branches are often synchronized.
@@ -363,9 +431,9 @@ The instructions for configuring, compiling, and running the **ROMS-JEDI** frame
    % git clone https://github.com/myroms/roms-jedi.git         !> it creates the roms-jedi subdirectory)
    % cd roms-jedi                                              !> ROMS-JEDI interface root directory
    ```
-2. To configure your **ROMS** application (say, **MYAPP**) for **JEDI**, use the **`jedi_config.csh`** or **`jedi_config.sh`** scripts. In this context, **MYAPP** is the CPP option that identifies your specific **ROMS** application. The J**EDI** configuration script also requires additional arguments for the **`ecbuild`** command in general **ROMS** applications. For more details, please refer to the [**`jedi_config`** script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow/Readme.md#jedi-configuration-script-jedi_config).
+2. To configure your **ROMS** application (say, **MYAPP**) for **JEDI**, use the **`jedi_config.csh`** or **`jedi_config.sh`** scripts. In this context, **MYAPP** is the CPP option that identifies your specific **ROMS** application. The **JEDI** configuration script also requires additional arguments for the **`ecbuild`** command in general **ROMS** applications. For more details, please refer to the [**`jedi_config`** script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow/Readme.md#jedi-configuration-script-jedi_config).
    ``` d
-   % jedi_config.sh myapp -a MYAPP /home/arango/ROMS/JediApps/myapp -n 16
+   % jedi_config.sh myapp -a MYAPP /home/arango/ROMS/JediApps/myapp -n 16 -n_min 4
 
    Current directory: /home/arango/ocean/repository/git/roms-jedi
 
