@@ -358,10 +358,10 @@ Before setting up a Generic **ROMS** application, users must create **IODA-type*
 
 To set up a generic **ROMS** application with the **ROMS-JEDI** interface, we will first configure **WC13** as a generic case. We should expect results identical to those in the default case mentioned earlier. This exercise shows the steps to successfully run your desired **ROMS** application.
 
-1. Create a generic application root directory. We recommend that you stay independent of the **ROOT** directory location of the cloned source code for the **ROMS-JEDI** interface.
+1. Create a generic application root directory. We recommend that you stay independent of the **ROOT** directory location of the cloned source code for the **ROMS-JEDI** interface, **`<interface_dir>`**.
 
    ``` d
-   % mkdir /home/arango/ROMS/JediApps/my_wc13
+   % mkdir /home/arango/ROMS/JediApps/my_wc13                          !> generic ROMS application root directory, <roms_app_dir> 
    ```
 2. Configure the input data by setting up subdirectories and configuration files. Please note that the **rsync** command below excludes the **`input`** and **`obs`** subdirectories because we will link them separately (using **`ln -s`**). This approach prevents the unnecessary writing of large files. The **rsync** command will create the **`testinput`** and **`testref`** subdirectories; however, the **`testinput`** directory will be intentionally left empty!
 
