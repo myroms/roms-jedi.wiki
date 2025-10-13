@@ -408,7 +408,7 @@ To set up a generic **ROMS** application with the **ROMS-JEDI** interface, we wi
    cd build_my_wc13;
    ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DMPIEXEC_NUMPROC_MIN=2 -DMPIEXEC_NUMPROC=12 -DPython3_EXECUTABLE="`which python3`" -DROMS_APP=WC13 -DROMS_APP_DIR=/home/arango/ROMS/JediApps/my_wc13 -DCMAKE_BUILD_TYPE=Release ../Bundle_my_wc13
     ```
-    After 20-30 minutes, compile and link:
+    After configuration, compiling and linking will take 20-30 minutes:
     ``` d
     % make -j 10
     ```
