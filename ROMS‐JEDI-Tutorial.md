@@ -78,9 +78,9 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
   > Current directory: /home/arango/ocean/repository/git/myroms-jedi
   >
   > Removing existing sub-directory: Bundle_wc13
-  > Created sub-diretory: Bundle_wc13
+  > Created sub-directory: Bundle_wc13
   > Removing existing sub-directory: build_wc13
-  > Created sub-diretory: build_usec3
+  > Created sub-directory: build_usec3
   > ```
 
   >[!NOTE]
@@ -90,8 +90,8 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 
    Current directory: /home/arango/ocean/repository/git/roms-jedi
 
-   Created sub-diretory: Bundle_wc13
-   Created sub-diretory: build_wc13
+   Created sub-directory: Bundle_wc13
+   Created sub-directory: build_wc13
 
    'bundle/.gitignore' -> 'Bundle_wc13/.gitignore'
    'bundle/CMakeLists.txt' -> 'Bundle_wc13/CMakeLists.txt'
