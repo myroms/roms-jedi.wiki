@@ -69,8 +69,22 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    bundle/  cmake/  CMakeLists.txt  docs/	LICENSE  src/  test/  tools/
    ```
 2. Configure the **ROMS-JEDI** default application (**WC13**) using the provided **`jedi_config.csh`** or **`jedi_config.sh`** scripts, which provide the appropriate **ecbuild** command to execute. Please check [jedi_config script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow/Readme.md#jedi-configuration-script-jedi_config) for more details. Creating symbolic links (**ln -s**) to the scripts in the subdirectory **`roms-jedi/tools/workflow`** is advisable so that they can be executed from anywhere in your computer account.
-   > **NOTICE:**
-   > If you are compiling on one of the Macs, add **`-n 8`** to the **`jedi_config.sh`** command below to help prevent run-time errors (more on later).
+  >[!CAUTION]
+  > If the desired **`build_*`** and **`Bundle_*`** subdirectories generated from the **`jedi_config`** script command exist,
+  > it will remove such directories:
+  > ``` d
+  > % tools/workflow/jedi_config.sh wc13
+  >
+  > Current directory: /home/arango/ocean/repository/git/myroms-jedi
+  >
+  > Removing existing sub-directory: Bundle_wc13
+  > Created sub-diretory: Bundle_wc13
+  > Removing existing sub-directory: build_wc13
+  > Created sub-diretory: build_usec3
+  > ```
+
+  >[!NOTE]
+  > If you are compiling on one of the Macs, add **`-n 8`** to the **`jedi_config.sh`** command below to help prevent run-time errors (more on later).
    ``` d
    % tools/workflow/jedi_config.sh wc13
 
@@ -112,7 +126,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    The **ecbuild** tool builds, by default, the **RelWithDebInfo** (**-O2 -g**) option for an optimized version with debugging information of **JEDI** and **ROMS-JEDI**, resulting in slower execution. However, for faster and optimized execution, we include the directive
 **`-DCMAKE_BUILD_TYPE=Release`** to the **ecbuild** command. For debugging with TotalView, we include the directive instead
 **`-DCMAKE_BUILD_TYPE=Debug`**, which is much slower.
-   > NOTICE
+   > [!NOTE]
    > If you are compiling on one of the Mac's you will need to replace two files and re-run **`ecbuild`** as shown below:
    ``` d
    cd ../Bundle_wc13
@@ -125,17 +139,17 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    ``` d
    % make -j 10
    ```
-   > NOTICE
-   > If you are running on **`fedallah`** or **`tashtego`** it is highly recommended that you move your build directory to **`/scratch`** after **`make`** completes, since there is a 60-second delay for **every file you write** if you write to your home directories. Remember to replace **`<username>`** below with your DMCS username.
-   > ```
-   > mkdir /scratch/<username>
-   > mv build_wc13 /scratch/<username>
-   > ln -s /scratch/<username>/build_wc13
-   > ```
+  > [!NOTE]
+  > If you are running on **`fedallah`** or **`tashtego`**, it is highly recommended that you move your build directory to **`/scratch`** after **`make`** completes, since there is a 60-second delay for **every file you write** if you write to your home directories. Remember to replace **`<username>`** below with your DMCS username.
+  > ```
+  > mkdir /scratch/<username>
+  > mv build_wc13 /scratch/<username>
+  > ln -s /scratch/<username>/build_wc13
+  > ```
 4. Execute **ROMS-JEDI `Unit Tests`**. By default, the **WC13** application is set to run on **2** MPI tasks, except for time-consuming algorithms, which utilize **12** tasks to speed up computations. It includes tests such as forecasts, ensembles, background error covariance training, and **4D-Var** algorithms. Please have a look at the following 
 [ROMS-JEDI Wiki Page](https://github.com/myroms/roms-jedi/wiki/Unit-Test-Cases) for details. There are two ways to run the **Unit Tests**:
-   > **NOTICE**
-   > If you compiled on one of the Macs using the **`-n 8`** flag during configure, you will need to adjust **`NtileI`** and **`NtileJ`** in **`build_wc13/roms-jedi/test/Data/wc13/roms_wc13_20040103_max.in`** for **8** processors instead of **12**.
+  > [!NOTE]
+  > If you compiled on one of the Macs using the **`-n 8`** flag during configure, you will need to adjust **`NtileI`** and **`NtileJ`** in **`build_wc13/roms-jedi/test/Data/wc13/roms_wc13_20040103_max.in`** for **8** processors instead of **12**.
    ``` d
    % cd roms-jedi                                              !> sub-directory: <interface_dir>/build_wc13/roms-jedi
    % ctest -N                                                  !> lists all the Unit Tests available
@@ -343,6 +357,14 @@ Any **ROMS** application can be executed in **ROMS-JEDI** by specifying the appr
 | **wc13.h**                     | **ROMS** header file, **WC13** application |
 | **wc13_yaml_parameters.dat**   | **ROMS-JEDI** ASCII parameter data to generate **YAML** files from templates |
 
+> [!CAUTION]
+> You must define the **`JEDI`** CPP option in your generic application's **ROMS** header file, **`myapp.h`**.
+> It will reconfigure **ROMS** to pass time-stepping control to **OOPS** in any **ROMS-JEDI** application.
+>  ``` cpp
+>  /* Activate ROMS-JEDI Configuration */
+>
+>  #define JEDI
+>  ```
 We aim to create a flexible design that enables the configuration of additional **ROMS** applications by specifying their **CPP** options and input files outside of the distributed **ROMS-JEDI** framework. The application parameter data (like [**`wc13_yaml_parameters.dat`**](https://github.com/myroms/roms-jedi/blob/ef85cd32a8fc2a6dedab5da3856a69cf7d07338b/test/Applications/wc13/wc13_yaml_parameters.dat#L1)) file for **ROMS-JEDI**, which generates input **YAML** files from templates, will be created through a web interface in the future, simplifying this complex process. The **Perl** script [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) then uses this **ASCII** parameter file to produce all the necessary **YAML** configuration files from its templates. Automatically generating these **YAML** files is crucial to maintaining their strict indentation structure and data hierarchy, preventing any issues arising from manual creation or editing.
 
 In the operational environment, it is essential to establish a clear and well-structured **workflow** that differentiates between continuous data assimilation cycles, includes standardized nomenclature, and utilizes unique filenames incorporating the date and time of the analysis. The strategy for **ROMS-JEDI** provides for using the suffix **`_YYYYMMDD_`** in relevant filenames to ensure clarity and distinction. Users and operators are encouraged to select a convenient **workflow system** that effectively automates, streamlines, and manages the sequence of **ROMS-JEDI** data assimilation cycles.
@@ -476,7 +498,7 @@ Running **ROMS-JEDI** in an operational system requires special considerations:
 
 - **Training of B**: Regardless of the modeling method for **B** selected in the **SABER** block, its training must be computed first. This process can be computationally intensive. Fortunately, if the horizontal and vertical correlation scales remain unchanged, the training must be conducted less frequently. **BUMP** in **SABER** must be run with the same number of processes as the data assimilation algorithm, since the training is written in a single NetCDF file per **MPI** task. The global NetCDF file option doesn't currently work. It has parallel partition bugs.
 
-- **Minimum Set of Algorithms**: A minimum set of algorithms must be executed before running any data assimilation algorithm.
+- **Minimum Set of Algorithms**: Before running any data assimilation algorithm, a minimum set of algorithms must be executed.
 
 - **Adjoint-Based Variational Data Assimilation**: Adjoint-based variational data assimilation is resource-intensive, requiring multiple iterations of outer and inner loops using the tangent linear (**TLM**) and adjoint (**ADM**) kernels.
 
