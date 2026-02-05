@@ -62,16 +62,18 @@ git commit -am "Merging feature/name1 into feature/name2" -m "MessageURL"
 git difftool -d feature/name1 feature/name2
 git push -u origin feature/name2
 ```
-- Configuring a repository with **two** origins. For example, the following steps are executed to create a public **ROMS-JEDI** from its private repository:
+- Configuring a repository with **two** origins. For example, the following steps are executed to create a public **ROMS-JEDI** from its private repository. Create your public repository in github.com (i.e., **`github.com/myroms/roms-jedi`**). Ensure that you do not include README, .gitignore, or license in the configuration section.
 ``` d
 git clone https://github.com/JCSDA-internal/roms-jedi myroms-jedi
+cd myroms-jedi
 git remote remove origin
 git remote add origin https://github.com/myroms/roms-jedi
-git config -f .lfsconfig lfs.https://github.com/myroms/roms-jedi.git/info/lfs.access=basic
 git config -l
 git remote add jcsda-origin https://github.com/JCSDA-internal/roms-jedi
-git pull origin develop
+git lfs fetch --all jcsda-origin
 git branch --set-upstream-to=origin/develop develop
+git push -u origin develop                 (the repository is local after cloning)
+git pull origin develop
 ```
 
 - Then, when updating, use the following steps to merge the `github/JCSDA-private` **develop** into `github/myroms/roms-jedi` **develop** branch:
