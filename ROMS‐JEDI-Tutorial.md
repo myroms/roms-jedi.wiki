@@ -69,6 +69,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
    bundle/  cmake/  CMakeLists.txt  docs/	LICENSE  src/  test/  tools/
    ```
 2. Configure the **ROMS-JEDI** default application (**WC13**) using the provided **`jedi_config.csh`** or **`jedi_config.sh`** scripts, which provide the appropriate **ecbuild** command to execute. Please check [jedi_config script documentation](https://github.com/myroms/roms-jedi/tree/develop/tools/workflow/Readme.md#jedi-configuration-script-jedi_config) for more details. Creating symbolic links (**ln -s**) to the scripts in the subdirectory **`roms-jedi/tools/workflow`** is advisable so that they can be executed from anywhere in your computer account.
+Every time you need to configure and compile, you **must** start with a clean working **`build_*`** and **`Bundle_*`** subdirectories. You can have as **many** of those subdirectories as you like, provided their names are unique.
   >[!CAUTION]
   > If the desired **`build_*`** and **`Bundle_*`** subdirectories generated from the **`jedi_config`** script command exist,
   > it will remove such directories:
