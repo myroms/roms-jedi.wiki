@@ -28,7 +28,7 @@ The **ROMS-JEDI** interface utilizes the public Joint Effort for Data Assimilati
 > for managing **ROMS** software on **GitHub**.
 >
 > - Ensure the **MPIRUN** environmental variable is correctly set up in **Spack-Stack** to align with your computer's **MPI** Run-Time
-> Environment. This setting is necessary for configuring **ROMS-JEDI** in the main **`CMakeLists.txt`** file.
+> Environment. This setting is required to configure **ROMS-JEDI** in the main `CMakeLists.txt` file.
 >
 >   - **`% printenv MPIRUN`**
 >   - **`% which mpirun`**
@@ -104,7 +104,7 @@ Every time you need to configure and compile, you **must** start with a clean wo
    ecbuild -DMPIEXEC_EXECUTABLE=$MPIRUN -DMPIEXEC_NUMPROC_FLAG="-n" -DPython3_EXECUTABLE="`which python3`" -DCMAKE_BUILD_TYPE=Release ../Bundle_wc13
    <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
    ```
-   As you can see, the **ecbuild** command is too long to type or remember from memory, which makes this script valuable because we can **copy** and **paste** to configure. Notice that it created the sub-directories **build_wc13** and **Bundle_wc13**. All **JEDI** repositories (framework components) and **ROMS** regular code are cloned from their respective repositories (**develop** branch) and placed in the **Bundle_wc13** directory. The compilation and execution take place in the **build_wc13** sub-directory.
+   As you can see, the **ecbuild** command is too long to type or memorize, which makes this script valuable because we can copy and paste to configure. Notice that it created the sub-directories **build_wc13** and **Bundle_wc13**. All **JEDI** repositories (framework components) and **ROMS** regular code are cloned from their respective repositories (**develop** branch) and placed in the **Bundle_wc13** directory. The compilation and execution take place in the **build_wc13** sub-directory.
 
 
    The **ecbuild** command will clone the required **JEDI** components specified in **`Bundle_wc13/CMakeList.txt`**. For example:
@@ -128,7 +128,7 @@ Every time you need to configure and compile, you **must** start with a clean wo
 **`-DCMAKE_BUILD_TYPE=Release`** to the **ecbuild** command. For debugging with TotalView, we include the directive instead
 **`-DCMAKE_BUILD_TYPE=Debug`**, which is much slower.
    > [!NOTE]
-   > If you are compiling on one of the Mac's you will need to replace two files and re-run **`ecbuild`** as shown below:
+   > If you are compiling on one of the Mac's, you will need to replace two files and re-run **`ecbuild`** as shown below:
    ``` d
    cd ../Bundle_wc13
    wget -O oops/src/oops/util/ParallelFieldSetIO.cc https://myroms.org/jedi/mac_corrections/ParallelFieldSetIO.cc
@@ -163,7 +163,7 @@ Every time you need to configure and compile, you **must** start with a clean wo
    ```
    We recommend using execution scripts located in the **`<interface_dir>/build_wc13/roms-jedi/test`** sub-directory (**batch_tests.sh** or **slurm_tests.sh**) to gain better control over running the **Unit Tests**. 
 
-   - Please note that several environmental variables can be enabled for detailed debugging of **JEDI** building blocks or **`ROMS-JEDI`** interface **CLASS** objects. Use **1** or **true** to enable this feature and **0** or **false** to turn it off. This feature is intended for developers, as it generates a significant amount of standard output.
+   - Please note that several environmental variables can be enabled for detailed debugging of **JEDI** building blocks or **`ROMS-JEDI`** interface **CLASS** objects. Use **1** or **true** to enable this feature, and **0** or **false** to turn it off. This feature is intended for developers, as it generates a significant amount of standard output.
 
      ``` d
      % setenv LdebugGeometry             1
@@ -297,7 +297,7 @@ Every time you need to configure and compile, you **must** start with a clean wo
 
    Total Test time (real) = 1655.22 sec
    ```
-5. Check and analyze the **Unit Tests** solutions in the **`build_wc13/roms-jedi/test/Data`** sub-directory. Your **ROMS-JEDI** application is distributed over several sub-directories. You can build many distinct **`Bundle_***`** and **`build_***`** sub-directories when testing and changing parameters:
+5. Check and analyze the **Unit Tests** solutions in the **`build_wc13/roms-jedi/test/Data`** sub-directory. Your **ROMS-JEDI** application is distributed over several sub-directories. You can build many distinct **`Bundle_*`** and **`build_*`** sub-directories when testing and changing parameters:
    ``` d
      roms-jedi/
               /Bundle_wc13
@@ -366,9 +366,9 @@ Any **ROMS** application can be executed in **ROMS-JEDI** by specifying the appr
 >
 >  #define JEDI
 >  ```
-We aim to create a flexible design that enables the configuration of additional **ROMS** applications by specifying their **CPP** options and input files outside of the distributed **ROMS-JEDI** framework. The application parameter data (like [**`wc13_yaml_parameters.dat`**](https://github.com/myroms/roms-jedi/blob/ef85cd32a8fc2a6dedab5da3856a69cf7d07338b/test/Applications/wc13/wc13_yaml_parameters.dat#L1)) file for **ROMS-JEDI**, which generates input **YAML** files from templates, will be created through a web interface in the future, simplifying this complex process. The **Perl** script [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) then uses this **ASCII** parameter file to produce all the necessary **YAML** configuration files from its templates. Automatically generating these **YAML** files is crucial to maintaining their strict indentation structure and data hierarchy, preventing any issues arising from manual creation or editing.
+We aim to create a flexible design that enables configuring additional **ROMS** applications by specifying their **CPP** options and input files outside the distributed **ROMS-JEDI** framework. The application parameter data (like [**`wc13_yaml_parameters.dat`**](https://github.com/myroms/roms-jedi/blob/ef85cd32a8fc2a6dedab5da3856a69cf7d07338b/test/Applications/wc13/wc13_yaml_parameters.dat#L1)) file for **ROMS-JEDI**, which generates input **YAML** files from templates, will be created through a web interface in the future, simplifying this complex process. The **Perl** script [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) then uses this **ASCII** parameter file to produce all the necessary **YAML** configuration files from its templates. Automatically generating these **YAML** files is crucial to maintaining their strict indentation structure and data hierarchy, preventing any issues arising from manual creation or editing.
 
-In the operational environment, it is essential to establish a clear and well-structured **workflow** that differentiates between continuous data assimilation cycles, includes standardized nomenclature, and utilizes unique filenames incorporating the date and time of the analysis. The strategy for **ROMS-JEDI** provides for using the suffix **`_YYYYMMDD_`** in relevant filenames to ensure clarity and distinction. Users and operators are encouraged to select a convenient **workflow system** that effectively automates, streamlines, and manages the sequence of **ROMS-JEDI** data assimilation cycles.
+In the operational environment, it is essential to establish a clear, well-structured workflow that distinguishes between continuous data assimilation cycles, uses standardized nomenclature, and employs unique filenames that incorporate the analysis date and time. The strategy for **ROMS-JEDI** provides for using the suffix **`_YYYYMMDD_`** in relevant filenames to ensure clarity and distinction. Users and operators are encouraged to select a convenient **workflow system** that effectively automates, streamlines, and manages the sequence of **ROMS-JEDI** data assimilation cycles.
 
 Before setting up a Generic **ROMS** application, users must create **IODA-type** enhanced **NetCDF-4** observation files for any **ROMS-JEDI** data assimilation algorithms. To ensure a smooth transition to the **JEDI** framework, it is strongly recommended to begin with a **native ROMS 4D-Var** application. We encourage this approach to help users understand the more abstract data assimilation objects in **JEDI**'s model-agnostic building blocks.
 
@@ -379,9 +379,9 @@ Before setting up a Generic **ROMS** application, users must create **IODA-type*
 
 ### Homework
 
-To set up a generic **ROMS** application with the **ROMS-JEDI** interface, we will first configure **WC13** as a generic case. We should expect results identical to those in the default case mentioned earlier. This exercise shows the steps to successfully run your desired **ROMS** application.
+To set up a generic **ROMS** application with the **ROMS-JEDI** interface, we will first configure **WC13** as a generic case. We should expect results identical to those in the default case mentioned earlier. This exercise shows the steps to run your desired successful **ROMS** application.
 
-1. Create a generic application root directory. We recommend that you stay independent of the **ROOT** directory location of the cloned source code for the **ROMS-JEDI** interface, **`<interface_dir>`**.
+1. Create a generic application root directory. We recommend that you stay independent of the cloned source code for the **ROMS-JEDI** interface, located in the ** ROOT ** directory, **`<interface_dir>`**.
 
    ``` d
    % mkdir /home/arango/ROMS/JediApps/my_wc13                          !> generic ROMS application root directory, <roms_app_dir> 
@@ -396,7 +396,7 @@ To set up a generic **ROMS** application with the **ROMS-JEDI** interface, we wi
    ```
    Here, we use the configuration files, **`<interface_dir>/test/Applications/wc13`**, for the default **WC13** application distributed in **ROMS-JEDI**.
 
-3. Generate input **YAML** files from templates using the [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) **Perl** script. They are written in the **`testinput`** subdirectory.
+3. Generate input **YAML** files from templates using the [**`template2yaml.pl`**](https://github.com/myroms/roms-jedi/blob/develop/tools/workflow/Readme.md#creating-roms-jedi-input-yaml-files-template2yaml) **Perl** script. They are located in the `testinput` subdirectory.
 
    ``` d
    % ln -s /home/arango/ocean/repository/git/roms-jedi/tools/workflow/template2yaml.pl /home/arango/bin
