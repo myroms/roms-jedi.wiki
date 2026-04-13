@@ -133,20 +133,18 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   ``` d
   vim envs/${prefx}${stamp}_${comp}/site/modules.yaml
 
-      openmpi:
-        environment:
-          set:
-            MPIRUN: '{prefix}/bin/mpirun'
-      netcdf-c:
-        environment:
-          set:
-            NETCDF_C: '{prefix}'
-            NC_CONFIG: '{prefix}/bin/nc-config'
-      netcdf-fortran:
-        environment:
-          set:
-            NETCDF: '{prefix}'
-            NF_CONFIG: '{prefix}/bin/nf-config'
+        openmpi:
+          environment:
+            set:
+              MPIRUN: '{prefix}/bin/mpirun'
+        netcdf-c:
+          environment:
+            set:
+              NC_CONFIG: '{prefix}/bin/nc-config'
+        netcdf-fortran:
+          environment:
+            set:
+              NF_CONFIG: '{prefix}/bin/nf-config'
   ```
 
 - Tell **Spack** which environment to set up. **If you did not use `/opt/src` to store your source code, be sure to modify the path accordingly**:
@@ -185,10 +183,10 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   ``` d
   vim envs/${prefx}${stamp}_${comp}/site/packages.yaml
 
-  ncview:
-    externals:
-    - spec: ncview@2.1.8
-      prefix: /usr
+    ncview:
+      externals:
+      - spec: ncview@2.1.8
+        prefix: /usr
    ```
 
 - Make a directory to store logs:
@@ -361,20 +359,18 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
   ``` d
   vim envs/${prefx}${stamp}_${comp}/site/modules.yaml
 
-      openmpi:
-        environment:
-          set:
-            MPIRUN: '{prefix}/bin/mpirun'
-      netcdf-c:
-        environment:
-          set:
-            NETCDF_C: '{prefix}'
-            NC_CONFIG: '{prefix}/bin/nc-config'
-      netcdf-fortran:
-        environment:
-          set:
-            NETCDF: '{prefix}'
-            NF_CONFIG: '{prefix}/bin/nf-config'
+        openmpi:
+          environment:
+            set:
+              MPIRUN: '{prefix}/bin/mpirun'
+        netcdf-c:
+          environment:
+            set:
+              NC_CONFIG: '{prefix}/bin/nc-config'
+        netcdf-fortran:
+          environment:
+            set:
+              NF_CONFIG: '{prefix}/bin/nf-config'
   ```
 
 - Tell **Spack** which environment to set up. If you did not use `/opt/src` to store your source code, be sure to modify the path accordingly:
@@ -477,18 +473,16 @@ To build the **Spack-Stack** needed on our computers at Rutgers, we execute the 
         - intel/2025.0
   ```
 
-- 
-
 - If planning to use the **TotalView** debugger, tell **Spack** to use **`Open MPI 4.1.x`**. Either way, edit **`packages.yaml`** adding **ncview** and (optionally) specifying an **openmpi** version:
   ``` d
   vim envs/${prefx}${stamp}_${comp}/site/packages.yaml
 
-  openmpi:
-    version: ['4.1.6']
-  ncview:
-    externals:
-    - spec: ncview@2.1.8
-      prefix: /usr
+    openmpi:
+      version: ['4.1.6']
+    ncview:
+      externals:
+      - spec: ncview@2.1.8
+        prefix: /usr
    ```
 
 - Make a directory to store logs:
