@@ -1,4 +1,4 @@
-## Description
+# Description
 
 We are having a lot of trouble computing **H(x)** for non-aligned, non-plaid (lon, lat) curvilinear grids in regional **ROMS-JEDI** applications, as illustrated below:
 
@@ -66,7 +66,7 @@ group: MetaData {
   } // group MetaData
 ```
 
-# What problem needs to be fixed? What new capability needs to be added?
+# What new capability needs to be added?
 
 Is there a way to enhance the **IODA/UFO** operators to use the coordinates (**x_grid**, **y_grid**) instead of the (**longitude**, **latitude**) locations?  We could specify such an option in the **`obs space`** block of the YAML file.
 
