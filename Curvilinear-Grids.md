@@ -4,7 +4,7 @@ We are having a lot of trouble computing **H(x)** for non-aligned, non-plaid (lo
 
 | USEC 3km                         | ECCOFS 3km                   |               
 :--------------------------:|:-------------------------:
-|<img width="400" alt="USEC" src="https://github.com/user-attachments/assets/d1015a57-159c-4517-91c9-360143519f62"> | <img width="400" alt="ECCOFS" src="https://github.com/user-attachments/assets/4a02d52f-c9f3-49c3-bb7f-eec937f6eacf"> |
+|<a href="https://github.com/user-attachments/assets/d1015a57-159c-4517-91c9-360143519f62"><img width="400" alt="USEC" src="https://github.com/user-attachments/assets/d1015a57-159c-4517-91c9-360143519f62"></a> | <a href="https://github.com/user-attachments/assets/4a02d52f-c9f3-49c3-bb7f-eec937f6eacf"><img width="400" alt="ECCOFS" src="https://github.com/user-attachments/assets/4a02d52f-c9f3-49c3-bb7f-eec937f6eacf"></a> |
 
 The **H(x)** 3D and 4D operators die suddenly at different places during time-stepping. The error message lacks any information, even when turning on compiler debug flags:
 
@@ -12,7 +12,7 @@ The **H(x)** 3D and 4D operators die suddenly at different places during time-st
 
 After a couple of days of debugging, I found why. It is all related to how the **ATLAS**-based **UnstructuredInterpolator** struggles to find the application grid-cell containing the observation due to the non-aligned (lon, lat) grid-cell corners:
 
-<img width="800" alt="USEC zoom" src="https://github.com/user-attachments/assets/8b627248-d03d-4cdf-8ace-96082ec7bcbd" />
+<a href="https://github.com/user-attachments/assets/8b627248-d03d-4cdf-8ace-96082ec7bcbd"><img width="800" alt="USEC zoom" src="https://github.com/user-attachments/assets/8b627248-d03d-4cdf-8ace-96082ec7bcbd" /></a>
   
 Without an analytical equation for rotated and stretched curvilinear coordinate projections, there is no way for **ATLAS** to identify the grid cell containing the observation for spatial and temporal interpolations needed for the **H(x)** operators. See ATLAS-supported grids:
 
