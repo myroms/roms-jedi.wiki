@@ -2,5 +2,8 @@
 
 ## Gaspari-Cohn Support Radius
 
-<img width="912" alt="image" src="https://github.com/user-attachments/assets/0e4bbde4-a0e1-4587-b0c0-466605a24f72">
+<img width="944" height="504" alt="image" src="https://github.com/user-attachments/assets/a859b9e7-806f-4065-ba80-e44a0c6d85a0" />
 
+---
+
+The documentation on the Gaspari-Cohn correlation function in **SABER/BUMP** is minimal, uncertain, and needs an unambiguous definition.
