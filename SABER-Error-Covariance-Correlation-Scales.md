@@ -2,7 +2,7 @@
 
 ## Gaspari-Cohn Support Radius
 
-<img width="944" height="504" alt="image" src="https://github.com/user-attachments/assets/fd12d932-2747-45ce-b30c-bad7bbb6e2e1" />
+<img width="944" alt="image" src="https://github.com/user-attachments/assets/04f16375-e49d-4a84-a24c-fa5ca1b58d10" />
 
 ---
 
